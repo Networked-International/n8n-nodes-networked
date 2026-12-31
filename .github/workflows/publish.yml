@@ -1,0 +1,90 @@
+# Publishes n8n-nodes-networked to npm with provenance. Run from master: Actions > Publish > Run workflow.
+
+name: Publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to publish, e.g. 1.0.0'
+        type: string
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - name: Check branch and version
+        run: |
+          [ "$GITHUB_REF" = refs/heads/master ] || { echo "Publishes only from master"; exit 1; }
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Use a plain version like 1.0.0"; exit 1; }
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 'lts/*'
+
+      - run: npm ci
+
+      - name: Lint, build and test
+        run: npm run lint && npm test
+
+      - name: Pack
+        run: |
+          npm version "$VERSION" --no-git-tag-version
+          npm pack --ignore-scripts
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package
+          path: n8n-nodes-networked-*.tgz
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish to npm
+    needs: build
+    runs-on: ubuntu-latest
+    environment: npm-publish
+    permissions:
+      id-token: write # OIDC token for provenance and Trusted Publishing
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 'lts/*'
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: package
+
+      - name: Publish
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          # No token set = Trusted Publishing (OIDC); npm 11.5.1+ does the exchange itself.
+          [ -z "$NPM_TOKEN" ] || npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
+          npm publish "./n8n-nodes-networked-$VERSION.tgz" --access public --provenance --ignore-scripts
+
+      - name: Summary
+        run: |
+          {
+            echo "Published n8n-nodes-networked@$VERSION"
+            echo ""
+            echo "- npm: https://www.npmjs.com/package/n8n-nodes-networked/v/$VERSION"
+          } >> "$GITHUB_STEP_SUMMARY"

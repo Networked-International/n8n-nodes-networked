@@ -1,0 +1,684 @@
+{
+	"groups": [
+		{
+			"key": "members",
+			"label": "Members"
+		},
+		{
+			"key": "spaces",
+			"label": "Spaces"
+		},
+		{
+			"key": "events",
+			"label": "Events"
+		},
+		{
+			"key": "feed",
+			"label": "Feed"
+		},
+		{
+			"key": "live",
+			"label": "Live video"
+		},
+		{
+			"key": "courses",
+			"label": "Courses"
+		},
+		{
+			"key": "newsletter",
+			"label": "Newsletter"
+		},
+		{
+			"key": "payments",
+			"label": "Payments"
+		},
+		{
+			"key": "opportunities",
+			"label": "Opportunities"
+		},
+		{
+			"key": "media",
+			"label": "Media"
+		},
+		{
+			"key": "community",
+			"label": "Community"
+		},
+		{
+			"key": "chat",
+			"label": "Chat"
+		}
+	],
+	"events": [
+		{
+			"name": "user.joined",
+			"group": "members",
+			"label": "User joined",
+			"description": "Fires when a community membership becomes active (once per membership)."
+		},
+		{
+			"name": "user.join.request",
+			"group": "members",
+			"label": "User join request",
+			"description": "Fires when someone asks to join the community or a private space."
+		},
+		{
+			"name": "user.join.request.approved",
+			"group": "members",
+			"label": "User join request approved",
+			"description": "Fires when an admin approves a join request."
+		},
+		{
+			"name": "user.join.request.declined",
+			"group": "members",
+			"label": "User join request declined",
+			"description": "Fires when an admin declines a join request; any prepaid fee is refunded."
+		},
+		{
+			"name": "user.left",
+			"group": "members",
+			"label": "User left",
+			"description": "Fires when a member leaves, is removed, banned or blocked by a moderator, or deletes their account."
+		},
+		{
+			"name": "user.unbanned",
+			"group": "members",
+			"label": "User unbanned",
+			"description": "Fires when a member's ban is lifted."
+		},
+		{
+			"name": "user.role.changed",
+			"group": "members",
+			"label": "User role changed",
+			"description": "Fires when a member's role or tag changes, including admin, moderator and space moderator."
+		},
+		{
+			"name": "user.profile.updated",
+			"group": "members",
+			"label": "User profile updated",
+			"description": "Fires when any part of a member's profile changes: main profile, about, email, experience, education, expertise, interests or custom fields."
+		},
+		{
+			"name": "user.invited",
+			"group": "members",
+			"label": "User invited",
+			"description": "Fires once per invitee when an invite is sent: by email, bulk CSV, to an existing user, by direct activation, as a moderator invite or from a nomination."
+		},
+		{
+			"name": "user.invite.declined",
+			"group": "members",
+			"label": "User invite declined",
+			"description": "Fires when an invitee declines an invite."
+		},
+		{
+			"name": "user.verified",
+			"group": "members",
+			"label": "User verified",
+			"description": "Fires when a member passes identity verification."
+		},
+		{
+			"name": "user.questions.answered",
+			"group": "members",
+			"label": "User questions answered",
+			"description": "Fires when a member submits the onboarding or membership questions."
+		},
+		{
+			"name": "user.nominated",
+			"group": "members",
+			"label": "User nominated",
+			"description": "Fires when a member nominates someone to join."
+		},
+		{
+			"name": "feedback.submitted",
+			"group": "members",
+			"label": "Feedback submitted",
+			"description": "Fires when a member sends feedback to the admins."
+		},
+		{
+			"name": "space.created",
+			"group": "spaces",
+			"label": "Space created",
+			"description": "Fires when a space is created."
+		},
+		{
+			"name": "space.updated",
+			"group": "spaces",
+			"label": "Space updated",
+			"description": "Fires when a space's details, pin, listing or settings change."
+		},
+		{
+			"name": "space.deleted",
+			"group": "spaces",
+			"label": "Space deleted",
+			"description": "Fires when a space is deleted."
+		},
+		{
+			"name": "user.joined.space",
+			"group": "spaces",
+			"label": "User joined space",
+			"description": "Fires when a member joins or is added to a space (not the creator, who is added automatically)."
+		},
+		{
+			"name": "user.left.space",
+			"group": "spaces",
+			"label": "User left space",
+			"description": "Fires when a member leaves or is removed from a space."
+		},
+		{
+			"name": "event.created",
+			"group": "events",
+			"label": "Event created",
+			"description": "Fires when an event is published, either created directly or published from a draft."
+		},
+		{
+			"name": "event.registered",
+			"group": "events",
+			"label": "Event registered",
+			"description": ""
+		},
+		{
+			"name": "event.updated",
+			"group": "events",
+			"label": "Event updated",
+			"description": "Fires when an event or event series is edited."
+		},
+		{
+			"name": "event.cancelled",
+			"group": "events",
+			"label": "Event cancelled",
+			"description": "Fires when an event is cancelled or deleted."
+		},
+		{
+			"name": "event.registration.updated",
+			"group": "events",
+			"label": "Event registration updated",
+			"description": "Fires when a registration changes, for example Interested to Going or edited answers."
+		},
+		{
+			"name": "event.registration.cancelled",
+			"group": "events",
+			"label": "Event registration cancelled",
+			"description": ""
+		},
+		{
+			"name": "event.starting_soon",
+			"group": "events",
+			"label": "Event starting soon",
+			"description": "Fires one hour before an event occurrence starts."
+		},
+		{
+			"name": "event.attended",
+			"group": "events",
+			"label": "Event attended",
+			"description": "Fires when a signed-in attendee or guest joins the event's video room."
+		},
+		{
+			"name": "event.ended",
+			"group": "events",
+			"label": "Event ended",
+			"description": "Fires when an event occurrence's end time passes."
+		},
+		{
+			"name": "post.created",
+			"group": "feed",
+			"label": "Post created",
+			"description": "Fires when a post becomes visible: published, approved from the queue, or a scheduled post going live."
+		},
+		{
+			"name": "post.updated",
+			"group": "feed",
+			"label": "Post updated",
+			"description": "Fires when a post is edited (pinning and unpinning have their own events)."
+		},
+		{
+			"name": "post.deleted",
+			"group": "feed",
+			"label": "Post deleted",
+			"description": "Fires when a post is deleted by its author, an admin or a moderator."
+		},
+		{
+			"name": "post.liked",
+			"group": "feed",
+			"label": "Post liked",
+			"description": "Fires when a member likes a post, including from an email."
+		},
+		{
+			"name": "post.unliked",
+			"group": "feed",
+			"label": "Post unliked",
+			"description": "Fires when a member removes their like from a post."
+		},
+		{
+			"name": "comment.added",
+			"group": "feed",
+			"label": "Comment added",
+			"description": "Fires when a comment or reply is added to any post, including event discussions and replies from an email."
+		},
+		{
+			"name": "post.reported",
+			"group": "feed",
+			"label": "Post reported",
+			"description": "Fires when a member reports a post."
+		},
+		{
+			"name": "post.approval.requested",
+			"group": "feed",
+			"label": "Post approval requested",
+			"description": "Fires when a post, event, job, service or fundraising listing enters the approval queue."
+		},
+		{
+			"name": "post.approved",
+			"group": "feed",
+			"label": "Post approved",
+			"description": "Fires when a moderator approves or restores an item."
+		},
+		{
+			"name": "post.rejected",
+			"group": "feed",
+			"label": "Post rejected",
+			"description": "Fires when a moderator declines or removes an item."
+		},
+		{
+			"name": "post.shared",
+			"group": "feed",
+			"label": "Post shared",
+			"description": "Fires when a post is shared to the feed, a space or another community."
+		},
+		{
+			"name": "post.pinned",
+			"group": "feed",
+			"label": "Post pinned",
+			"description": "Fires when a post is pinned."
+		},
+		{
+			"name": "post.unpinned",
+			"group": "feed",
+			"label": "Post unpinned",
+			"description": "Fires when a post is unpinned."
+		},
+		{
+			"name": "post.scheduled",
+			"group": "feed",
+			"label": "Post scheduled",
+			"description": "Fires when a post is scheduled to go out later."
+		},
+		{
+			"name": "comment.deleted",
+			"group": "feed",
+			"label": "Comment deleted",
+			"description": "Fires when a comment is deleted."
+		},
+		{
+			"name": "comment.liked",
+			"group": "feed",
+			"label": "Comment liked",
+			"description": "Fires when a member likes a comment."
+		},
+		{
+			"name": "comment.unliked",
+			"group": "feed",
+			"label": "Comment unliked",
+			"description": "Fires when a member removes their like from a comment."
+		},
+		{
+			"name": "comment.reported",
+			"group": "feed",
+			"label": "Comment reported",
+			"description": "Fires when a member reports a comment."
+		},
+		{
+			"name": "poll.voted",
+			"group": "feed",
+			"label": "Poll voted",
+			"description": "Fires when a member votes in a poll, including from an email."
+		},
+		{
+			"name": "survey.responded",
+			"group": "feed",
+			"label": "Survey responded",
+			"description": "Fires when a member responds to a survey, including from an email."
+		},
+		{
+			"name": "poll.ended",
+			"group": "feed",
+			"label": "Poll ended",
+			"description": "Fires when a poll or survey closes."
+		},
+		{
+			"name": "live.started",
+			"group": "live",
+			"label": "Live started",
+			"description": "Fires when a live video room starts (an event room or an ad-hoc session)."
+		},
+		{
+			"name": "live.ended",
+			"group": "live",
+			"label": "Live ended",
+			"description": "Fires when a live video room ends."
+		},
+		{
+			"name": "live.joined",
+			"group": "live",
+			"label": "Live joined",
+			"description": "Fires when someone joins a live video room."
+		},
+		{
+			"name": "live.left",
+			"group": "live",
+			"label": "Live left",
+			"description": "Fires when someone leaves a live video room."
+		},
+		{
+			"name": "live.recording.ready",
+			"group": "live",
+			"label": "Live recording ready",
+			"description": "Fires when a live session's recording is available."
+		},
+		{
+			"name": "course.published",
+			"group": "courses",
+			"label": "Course published",
+			"description": "Fires when a course is published."
+		},
+		{
+			"name": "course.updated",
+			"group": "courses",
+			"label": "Course updated",
+			"description": "Fires when a course's details or settings change."
+		},
+		{
+			"name": "course.unpublished",
+			"group": "courses",
+			"label": "Course unpublished",
+			"description": "Fires when a course is made private or deleted."
+		},
+		{
+			"name": "course.enrolled",
+			"group": "courses",
+			"label": "Course enrolled",
+			"description": "Fires when a learner enrols in a course."
+		},
+		{
+			"name": "lesson.completed",
+			"group": "courses",
+			"label": "Lesson completed",
+			"description": "Fires when a learner completes a lesson."
+		},
+		{
+			"name": "quiz.submitted",
+			"group": "courses",
+			"label": "Quiz submitted",
+			"description": "Fires when a learner submits a graded problem or quiz."
+		},
+		{
+			"name": "course.completed",
+			"group": "courses",
+			"label": "Course completed",
+			"description": "Fires when a learner completes a course."
+		},
+		{
+			"name": "course.created",
+			"group": "courses",
+			"label": "Course created",
+			"description": "Fires when a course, masterclass or programme is created (as a draft)."
+		},
+		{
+			"name": "course.unenrolled",
+			"group": "courses",
+			"label": "Course unenrolled",
+			"description": "Fires when a learner is unenrolled from a course: they left, an admin or an API key removed them, or a refund ended their enrolment."
+		},
+		{
+			"name": "lesson.started",
+			"group": "courses",
+			"label": "Lesson started",
+			"description": "Fires the first time a learner opens a lesson."
+		},
+		{
+			"name": "quiz.graded",
+			"group": "courses",
+			"label": "Grade published",
+			"description": "Fires when a grader publishes a grade for a quiz attempt or an assignment submission, and when a quiz without manually graded questions is scored."
+		},
+		{
+			"name": "live.attended",
+			"group": "courses",
+			"label": "Live class attended",
+			"description": "Fires when a learner is recorded as having attended a course's live class."
+		},
+		{
+			"name": "certificate.issued",
+			"group": "courses",
+			"label": "Certificate issued",
+			"description": "Fires when a course certificate is issued to a learner."
+		},
+		{
+			"name": "certificate.revoked",
+			"group": "courses",
+			"label": "Certificate revoked",
+			"description": "Fires when an admin revokes a course certificate."
+		},
+		{
+			"name": "newsletter.subscriber.added",
+			"group": "newsletter",
+			"label": "Newsletter subscriber added",
+			"description": "Fires once per subscriber when someone subscribes to the newsletter: from the subscribe form, added by an admin, through the API or by bulk import."
+		},
+		{
+			"name": "newsletter.subscriber.removed",
+			"group": "newsletter",
+			"label": "Newsletter subscriber removed",
+			"description": "Fires when someone unsubscribes from the newsletter (including one-click unsubscribe) or an admin removes them."
+		},
+		{
+			"name": "newsletter.sent",
+			"group": "newsletter",
+			"label": "Newsletter sent",
+			"description": "Fires when a newsletter is sent."
+		},
+		{
+			"name": "newsletter.email.opened",
+			"group": "newsletter",
+			"label": "Newsletter email opened",
+			"description": "Fires once per recipient when a newsletter email is opened."
+		},
+		{
+			"name": "newsletter.email.clicked",
+			"group": "newsletter",
+			"label": "Newsletter email clicked",
+			"description": "Fires per recipient and link when a link in a newsletter email is clicked."
+		},
+		{
+			"name": "newsletter.email.bounced",
+			"group": "newsletter",
+			"label": "Newsletter email bounced",
+			"description": "Fires when a newsletter email bounces."
+		},
+		{
+			"name": "newsletter.email.complained",
+			"group": "newsletter",
+			"label": "Newsletter email complained",
+			"description": "Fires when a recipient marks a newsletter email as spam."
+		},
+		{
+			"name": "monetization.subscription.created",
+			"group": "payments",
+			"label": "Monetization subscription created",
+			"description": "Fires when a member starts a paid membership."
+		},
+		{
+			"name": "monetization.subscription.renewed",
+			"group": "payments",
+			"label": "Monetization subscription renewed",
+			"description": "Fires when a paid membership renews and the renewal payment succeeds."
+		},
+		{
+			"name": "monetization.subscription.changed",
+			"group": "payments",
+			"label": "Monetization subscription changed",
+			"description": "Fires when a paid membership is upgraded or downgraded, by an admin or the member."
+		},
+		{
+			"name": "monetization.subscription.cancel_scheduled",
+			"group": "payments",
+			"label": "Monetization subscription cancel scheduled",
+			"description": "Fires when a paid membership is set to cancel at the end of the current billing period."
+		},
+		{
+			"name": "monetization.subscription.resumed",
+			"group": "payments",
+			"label": "Monetization subscription resumed",
+			"description": "Fires when a scheduled cancellation is undone and the membership continues."
+		},
+		{
+			"name": "monetization.subscription.cancelled",
+			"group": "payments",
+			"label": "Monetization subscription cancelled",
+			"description": "Fires when a paid membership ends: cancelled by the member or an admin, or after failed payments."
+		},
+		{
+			"name": "monetization.payment.failed",
+			"group": "payments",
+			"label": "Monetization payment failed",
+			"description": "Fires when a membership renewal payment fails."
+		},
+		{
+			"name": "monetization.purchase.completed",
+			"group": "payments",
+			"label": "Monetization purchase completed",
+			"description": "Fires when any offer is bought or claimed."
+		},
+		{
+			"name": "monetization.refund.requested",
+			"group": "payments",
+			"label": "Monetization refund requested",
+			"description": "Fires when a buyer asks for a refund."
+		},
+		{
+			"name": "monetization.refund.issued",
+			"group": "payments",
+			"label": "Monetization refund issued",
+			"description": "Fires when a refund is issued, by an admin or through the payment provider."
+		},
+		{
+			"name": "monetization.refund.decided",
+			"group": "payments",
+			"label": "Monetization refund decided",
+			"description": "Fires when an admin approves or declines a member's refund request."
+		},
+		{
+			"name": "offer.reviewed",
+			"group": "payments",
+			"label": "Offer reviewed",
+			"description": "Fires when a buyer leaves a review on an offer."
+		},
+		{
+			"name": "offer.sold_out",
+			"group": "payments",
+			"label": "Offer sold out",
+			"description": ""
+		},
+		{
+			"name": "opportunity.created",
+			"group": "opportunities",
+			"label": "Opportunity created",
+			"description": "Fires when a job, service or fundraising listing is published or approved."
+		},
+		{
+			"name": "opportunity.updated",
+			"group": "opportunities",
+			"label": "Opportunity updated",
+			"description": "Fires when a listing is edited."
+		},
+		{
+			"name": "opportunity.deleted",
+			"group": "opportunities",
+			"label": "Opportunity deleted",
+			"description": "Fires when a listing is deleted."
+		},
+		{
+			"name": "opportunity.applied",
+			"group": "opportunities",
+			"label": "Opportunity applied",
+			"description": "Fires when someone applies to a job."
+		},
+		{
+			"name": "media.added",
+			"group": "media",
+			"label": "Media added",
+			"description": "Fires when a file, image, video, video link, web link or folder is added to the media library."
+		},
+		{
+			"name": "media.updated",
+			"group": "media",
+			"label": "Media updated",
+			"description": "Fires when a media item is renamed, moved, pinned, tagged or given a new thumbnail."
+		},
+		{
+			"name": "media.deleted",
+			"group": "media",
+			"label": "Media deleted",
+			"description": "Fires when a media item is deleted."
+		},
+		{
+			"name": "media.shared",
+			"group": "media",
+			"label": "Media shared",
+			"description": "Fires when a media item is shared to the feed or a space."
+		},
+		{
+			"name": "media.downloaded",
+			"group": "media",
+			"label": "Media downloaded",
+			"description": "Fires when a member downloads a file or folder."
+		},
+		{
+			"name": "community.updated",
+			"group": "community",
+			"label": "Community updated",
+			"description": "Fires once per save when an admin changes a community setting."
+		},
+		{
+			"name": "community.tokens.low",
+			"group": "community",
+			"label": "Community tokens low",
+			"description": "Fires when the community's token usage reaches the warning threshold."
+		},
+		{
+			"name": "community.tokens.limit_reached",
+			"group": "community",
+			"label": "Community tokens limit reached",
+			"description": "Fires when the community runs out of tokens and sending is paused (once per billing cycle)."
+		},
+		{
+			"name": "website.page.published",
+			"group": "community",
+			"label": "Website page published",
+			"description": "Fires when a website page goes live."
+		},
+		{
+			"name": "community.app.published",
+			"group": "community",
+			"label": "Community app published",
+			"description": "Fires when the community's branded mobile app goes live in an app store."
+		},
+		{
+			"name": "integration.sync.failed",
+			"group": "community",
+			"label": "Integration sync failed",
+			"description": ""
+		},
+		{
+			"name": "chat.channel.created",
+			"group": "chat",
+			"label": "Chat channel created",
+			"description": "Fires when a public community chat channel is created."
+		},
+		{
+			"name": "chat.message.posted",
+			"group": "chat",
+			"label": "Chat message posted",
+			"description": "Fires when a message is posted in a public chat channel."
+		}
+	]
+}

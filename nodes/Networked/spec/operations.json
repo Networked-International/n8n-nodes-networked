@@ -1,0 +1,7051 @@
+{
+	"operations": [
+		{
+			"method": "POST",
+			"path": "/api/v1/admin/community/addExternalUsers",
+			"summary": "Add New Users to Community",
+			"description": "",
+			"scope": "write",
+			"folder": "User Authentication",
+			"params": [],
+			"body": {
+				"properties": {
+					"email": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string",
+						"description": "Required"
+					},
+					"roleId": {
+						"type": "string",
+						"description": "Community Role Id (Required)"
+					},
+					"planId": {
+						"type": "string"
+					},
+					"method": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"email",
+					"name",
+					"roleId",
+					"method"
+				]
+			}
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/admin/community/analytics",
+			"summary": "Community Analytics",
+			"description": "",
+			"scope": "read",
+			"folder": "Analytics",
+			"params": [
+				{
+					"in": "query",
+					"name": "fromTimestamp",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Unix Timestamp in milliseconds"
+					}
+				},
+				{
+					"in": "query",
+					"name": "toTimestamp",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Unix Timestamp in milliseconds"
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "POST",
+			"path": "/api/v1/admin/community/comped-access/grant",
+			"summary": "Grant Free Access",
+			"description": "",
+			"scope": "admin",
+			"folder": "Free Access",
+			"params": [],
+			"body": {
+				"properties": {
+					"userId": {
+						"type": "string"
+					},
+					"kind": {
+						"type": "string",
+						"enum": [
+							"offer",
+							"plan"
+						],
+						"description": "Validation: kind must be plan or offer."
+					},
+					"planId": {
+						"type": "string",
+						"description": "Required when kind is 'plan', and must not be sent otherwise."
+					},
+					"offerId": {
+						"type": "string",
+						"description": "Required when kind is 'offer', and must not be sent otherwise."
+					},
+					"spaceId": {
+						"type": "string",
+						"description": "Plan only: the space to give the plan in."
+					}
+				},
+				"required": [
+					"userId",
+					"kind"
+				]
+			}
+		},
+		{
+			"method": "POST",
+			"path": "/api/v1/admin/community/comped-access/remove",
+			"summary": "Remove Free Access",
+			"description": "",
+			"scope": "admin",
+			"folder": "Free Access",
+			"params": [],
+			"body": {
+				"properties": {
+					"kind": {
+						"type": "string",
+						"enum": [
+							"offer",
+							"plan"
+						],
+						"description": "Validation: kind must be plan or offer."
+					},
+					"purchaseId": {
+						"type": "string",
+						"description": "The purchase to end."
+					}
+				},
+				"required": [
+					"kind",
+					"purchaseId"
+				]
+			}
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/admin/community/feedbacks",
+			"summary": "Feedback List",
+			"description": "",
+			"scope": "admin",
+			"folder": "Feedback",
+			"params": [
+				{
+					"in": "query",
+					"name": "start",
+					"required": false,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: start must be a whole number of at least 0."
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": false,
+					"schema": {
+						"type": "integer"
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "POST",
+			"path": "/api/v1/admin/community/feedbacks",
+			"summary": "Reply to Feedback",
+			"description": "",
+			"scope": "write",
+			"folder": "Feedback",
+			"params": [],
+			"body": {
+				"properties": {
+					"feedbackId": {
+						"type": "string"
+					},
+					"action": {
+						"type": "string",
+						"enum": [
+							"acknowledge",
+							"message"
+						],
+						"description": "Validation: action is required: acknowledge or message."
+					},
+					"message": {
+						"type": "string",
+						"description": "Validation: message must not be blank."
+					}
+				},
+				"required": [
+					"feedbackId",
+					"action"
+				]
+			}
+		},
+		{
+			"method": "PUT",
+			"path": "/api/v1/admin/community/groups/about",
+			"summary": "Set Space About",
+			"description": "Set the \"About\" text of the space named by the spaceid header (plain text, and the rich-text html).",
+			"scope": "admin",
+			"folder": "Spaces",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"about": {
+						"type": "string",
+						"description": "Validation: about is required (it may be empty)."
+					},
+					"richText": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"about"
+				]
+			}
+		},
+		{
+			"method": "DELETE",
+			"path": "/api/v1/admin/community/groups/category",
+			"summary": "Delete Space Category",
+			"description": "",
+			"scope": "admin",
+			"folder": "Spaces",
+			"params": [
+				{
+					"in": "query",
+					"name": "categoryId",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/admin/community/groups/category",
+			"summary": "Space Categories",
+			"description": "List the community's space categories, A to Z.",
+			"scope": "read",
+			"folder": "Spaces",
+			"params": [
+				{
+					"in": "query",
+					"name": "start",
+					"required": true,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: start is required and must be a whole number of at least 0."
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": true,
+					"schema": {
+						"type": "integer"
+					}
+				},
+				{
+					"in": "query",
+					"name": "filter",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Validation: filter must be at most 20 characters."
+					}
+				},
+				{
+					"in": "query",
+					"name": "communityId",
+					"required": false,
+					"schema": {
+						"type": "string"
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "POST",
+			"path": "/api/v1/admin/community/groups/category",
+			"summary": "Create Space Category",
+			"description": "Create a space category (a named group of spaces in the sidebar).",
+			"scope": "admin",
+			"folder": "Spaces",
+			"params": [],
+			"body": {
+				"properties": {
+					"name": {
+						"type": "string",
+						"description": "Validation: name is required."
+					}
+				},
+				"required": [
+					"name"
+				]
+			}
+		},
+		{
+			"method": "PUT",
+			"path": "/api/v1/admin/community/groups/settings",
+			"summary": "Set Space Landing Pages",
+			"description": "",
+			"scope": "admin",
+			"folder": "Spaces",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"settings": {
+						"type": "object"
+					},
+					"publicSettings": {
+						"type": "object"
+					}
+				},
+				"required": [
+					"settings",
+					"publicSettings"
+				]
+			}
+		},
+		{
+			"method": "DELETE",
+			"path": "/api/v1/admin/community/groups/users",
+			"summary": "Remove users from Space",
+			"description": "Remove members from the space named by the spaceid header.",
+			"scope": "write",
+			"folder": "Community",
+			"params": [
+				{
+					"in": "query",
+					"name": "userId",
+					"required": false,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceId",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "POST",
+			"path": "/api/v1/admin/community/groups/users",
+			"summary": "Add Users to Space",
+			"description": "Add members to the space named by the spaceid header.",
+			"scope": "write",
+			"folder": "Community",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceId",
+					"required": true,
+					"schema": {
+						"type": "string",
+						"description": "UUID of the target group (space) to add users into."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"userId": {
+						"type": "string",
+						"description": "User ID(s) to add."
+					}
+				},
+				"required": [
+					"userId"
+				]
+			}
+		},
+		{
+			"method": "POST",
+			"path": "/api/v1/admin/community/invites/emails",
+			"summary": "Send email invites",
+			"description": "",
+			"scope": "write",
+			"folder": "User Authentication",
+			"params": [],
+			"body": {
+				"properties": {
+					"users": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						}
+					},
+					"monetizationPlanIds": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					}
+				},
+				"required": [
+					"users",
+					"monetizationPlanIds"
+				]
+			}
+		},
+		{
+			"method": "DELETE",
+			"path": "/api/v1/admin/community/invites",
+			"summary": "Revoke Invites",
+			"description": "",
+			"scope": "write",
+			"folder": "Invites",
+			"params": [
+				{
+					"in": "query",
+					"name": "inviteId",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/admin/community/invites",
+			"summary": "Invites List",
+			"description": "",
+			"scope": "read",
+			"folder": "Invites",
+			"params": [
+				{
+					"in": "query",
+					"name": "start",
+					"required": false,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: start must be a whole number of at least 0."
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": false,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: count must be a number."
+					}
+				},
+				{
+					"in": "query",
+					"name": "statusFilter",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"enum": [
+							"pending",
+							"accepted",
+							"rejected"
+						]
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "DELETE",
+			"path": "/api/v1/admin/community/nomination",
+			"summary": "Decline Nominations",
+			"description": "",
+			"scope": "write",
+			"folder": "Nominations",
+			"params": [
+				{
+					"in": "query",
+					"name": "all",
+					"required": true,
+					"schema": {
+						"type": "boolean",
+						"description": "Validation: all must be true or false."
+					}
+				},
+				{
+					"in": "query",
+					"name": "nominationId",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/admin/community/nomination",
+			"summary": "Nominations List",
+			"description": "",
+			"scope": "read",
+			"folder": "Nominations",
+			"params": [
+				{
+					"in": "query",
+					"name": "start",
+					"required": false,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: start must be a whole number of at least 0."
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": false,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: count must be a number."
+					}
+				},
+				{
+					"in": "query",
+					"name": "keyword",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "filters."
+					}
+				},
+				{
+					"in": "query",
+					"name": "name",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Validation: name must be a string."
+					}
+				},
+				{
+					"in": "query",
+					"name": "title",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Validation: title must be a string."
+					}
+				},
+				{
+					"in": "query",
+					"name": "email",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Validation: email must be a valid email."
+					}
+				},
+				{
+					"in": "query",
+					"name": "location",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Validation: location must be a string."
+					}
+				},
+				{
+					"in": "query",
+					"name": "education",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Validation: education must be a string."
+					}
+				},
+				{
+					"in": "query",
+					"name": "organization",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Validation: organization must be a string."
+					}
+				},
+				{
+					"in": "query",
+					"name": "userType",
+					"required": false,
+					"schema": {
+						"type": "integer",
+						"enum": [
+							0,
+							1
+						],
+						"description": "0 - nonuser, 1 - user."
+					}
+				},
+				{
+					"in": "query",
+					"name": "nominatedBy",
+					"required": false,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "status",
+					"required": false,
+					"schema": {
+						"type": "integer",
+						"enum": [
+							0,
+							1,
+							33
+						],
+						"description": "0 - Waiting, 1 - Accepted, 33 - Declined."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "PUT",
+			"path": "/api/v1/admin/community/nomination",
+			"summary": "Accept Nominations",
+			"description": "",
+			"scope": "write",
+			"folder": "Nominations",
+			"params": [],
+			"body": {
+				"properties": {
+					"all": {
+						"type": "boolean",
+						"description": "Validation: all must be true or false."
+					},
+					"commonTagId": {
+						"type": "string"
+					},
+					"note": {
+						"type": "string",
+						"description": "Validation: note must be a string."
+					},
+					"users": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						}
+					}
+				},
+				"required": [
+					"all",
+					"users"
+				]
+			}
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/admin/community/profanity/",
+			"summary": "Reported Posts",
+			"description": "List the reported posts of the community and its spaces, most recently reported first, paged by start and count.",
+			"scope": "admin",
+			"folder": "Moderation",
+			"params": [
+				{
+					"in": "query",
+					"name": "start",
+					"required": true,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: start must be a whole number of at least 0."
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": true,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: count must be a number."
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/admin/community/profanity/posts",
+			"summary": "Moderation Queue",
+			"description": "The moderation queue: posts of the community and its spaces waiting for approval (type 4, pending) or already rejected (type 35, declined), newest first, paged by start and count.",
+			"scope": "admin",
+			"folder": "Moderation",
+			"params": [
+				{
+					"in": "query",
+					"name": "start",
+					"required": true,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: start must be a whole number of at least 0."
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": true,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: count must be a number."
+					}
+				},
+				{
+					"in": "query",
+					"name": "type",
+					"required": true,
+					"schema": {
+						"type": "integer",
+						"enum": [
+							4,
+							35
+						],
+						"description": "Validation: type must be 4 (pending) or 35 (declined)."
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/admin/community/profanity/reportedby",
+			"summary": "Reporters List",
+			"description": "",
+			"scope": "admin",
+			"folder": "Moderation",
+			"params": [
+				{
+					"in": "query",
+					"name": "start",
+					"required": true,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: start must be a whole number of at least 0."
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": true,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: count must be a number."
+					}
+				},
+				{
+					"in": "query",
+					"name": "postId",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/admin/community/profile-fields",
+			"summary": "Profile Fields",
+			"description": "",
+			"scope": "read",
+			"folder": "Directory",
+			"params": [
+				{
+					"in": "query",
+					"name": "includeArchived",
+					"required": false,
+					"schema": {
+						"type": "boolean"
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "DELETE",
+			"path": "/api/v1/admin/community/requests",
+			"summary": "Decline Requests",
+			"description": "",
+			"scope": "admin",
+			"folder": "Join Requests",
+			"params": [
+				{
+					"in": "query",
+					"name": "all",
+					"required": true,
+					"schema": {
+						"type": "boolean",
+						"description": "Validation: all must be true or false."
+					}
+				},
+				{
+					"in": "query",
+					"name": "requestId",
+					"required": false,
+					"schema": {
+						"type": "string"
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/admin/community/requests",
+			"summary": "Join Requests List",
+			"description": "",
+			"scope": "read",
+			"folder": "Join Requests",
+			"params": [
+				{
+					"in": "query",
+					"name": "start",
+					"required": false,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: start must be a whole number of at least 0."
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": false,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: count must be a number."
+					}
+				},
+				{
+					"in": "query",
+					"name": "status",
+					"required": true,
+					"schema": {
+						"type": "integer",
+						"enum": [
+							0,
+							1,
+							30
+						],
+						"description": "0,1,30."
+					}
+				},
+				{
+					"in": "query",
+					"name": "query",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "name, email."
+					}
+				},
+				{
+					"in": "query",
+					"name": "name",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Validation: name must be a string."
+					}
+				},
+				{
+					"in": "query",
+					"name": "title",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Validation: title must be a string."
+					}
+				},
+				{
+					"in": "query",
+					"name": "location",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Validation: location must be a string."
+					}
+				},
+				{
+					"in": "query",
+					"name": "industry",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "comma separated ids."
+					}
+				},
+				{
+					"in": "query",
+					"name": "education",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Validation: education must be a string."
+					}
+				},
+				{
+					"in": "query",
+					"name": "email",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Validation: email must be a valid email."
+					}
+				},
+				{
+					"in": "query",
+					"name": "organisation",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Validation: organisation must be a string."
+					}
+				},
+				{
+					"in": "query",
+					"name": "userType",
+					"required": false,
+					"schema": {
+						"type": "integer",
+						"enum": [
+							0,
+							1
+						],
+						"description": "0,1."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "POST",
+			"path": "/api/v1/admin/community/requests",
+			"summary": "Approve Requests",
+			"description": "",
+			"scope": "admin",
+			"folder": "Join Requests",
+			"params": [],
+			"body": {
+				"properties": {
+					"all": {
+						"type": "boolean",
+						"description": "Validation: all must be true or false."
+					},
+					"commonTagId": {
+						"type": "string"
+					},
+					"note": {
+						"type": "string",
+						"description": "Validation: note must be a string."
+					},
+					"requests": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						}
+					}
+				},
+				"required": [
+					"all",
+					"commonTagId",
+					"requests"
+				]
+			}
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/admin/community/settings/features",
+			"summary": "Feature List",
+			"description": "The feature catalogue with the community's switches: id, index, name, description, access (on for this community), default (core, cannot be switched off), renamed label and category.",
+			"scope": "read",
+			"folder": "Features",
+			"params": [],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/admin/community/settings/roles",
+			"summary": "Community Roles",
+			"description": "List the community's roles with their privileges and restrictions and how many active and inactive members, invites and nominations hold each.",
+			"scope": "admin",
+			"folder": "Directory",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "PUT",
+			"path": "/api/v1/admin/community/spaces/one",
+			"summary": "Update Settings",
+			"description": "",
+			"scope": "admin",
+			"folder": "Settings",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"name": {
+						"type": "string",
+						"description": "Validation: name must be a non-empty string."
+					},
+					"featureImageId": {
+						"type": "string"
+					},
+					"imageId": {
+						"type": "string"
+					},
+					"emojiCode": {
+						"type": "string"
+					},
+					"shapeCode": {
+						"type": "object"
+					},
+					"imageType": {
+						"type": "string",
+						"enum": [
+							"emoji",
+							"shape",
+							"image"
+						]
+					},
+					"classificationIds": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"specialityIds": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"industries": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						},
+						"description": "Validation: industries must be an array of valid values."
+					},
+					"size": {
+						"type": "number",
+						"description": "Validation: size must be a number."
+					},
+					"directorySort": {
+						"type": "number"
+					},
+					"directoryView": {
+						"type": "number"
+					},
+					"communityTemplate": {
+						"type": "number"
+					},
+					"memberLandingPage": {
+						"type": "number"
+					},
+					"nonmemberLandingPage": {
+						"type": "number"
+					},
+					"mobileMemberLandingPage": {
+						"type": "number"
+					},
+					"mobileNonMemberLandingPage": {
+						"type": "number"
+					},
+					"profileCompletion": {
+						"type": "boolean"
+					},
+					"isWelcomeFlag": {
+						"type": "boolean"
+					},
+					"isGuideLineFlag": {
+						"type": "boolean"
+					},
+					"theme": {
+						"type": "object"
+					},
+					"mediacenterView": {
+						"type": "number"
+					},
+					"eventSettings": {
+						"type": "object",
+						"description": "The community's events defaults."
+					},
+					"feedSettings": {
+						"type": "object",
+						"description": "The other four features' defaults."
+					},
+					"newsletterSettings": {
+						"type": "object"
+					},
+					"directorySettings": {
+						"type": "object"
+					},
+					"mediacenterSettings": {
+						"type": "object"
+					},
+					"courseSettings": {
+						"type": "object"
+					},
+					"offerSettings": {
+						"type": "object"
+					},
+					"yearFounded": {
+						"type": "number"
+					},
+					"websiteLink": {
+						"type": "string"
+					},
+					"address": {
+						"type": "string",
+						"description": "Validation: address must be a string."
+					},
+					"about": {
+						"type": "string",
+						"description": "Validation: about is invalid."
+					},
+					"visiblity": {
+						"type": "integer",
+						"enum": [
+							0,
+							1,
+							2,
+							3
+						],
+						"description": "Validation: visiblity must be 0 (public), 1 (private), 2 (hidden) or 3 (same as community, spaces only)."
+					},
+					"sidebarVisibility": {
+						"type": "number"
+					},
+					"collectEmail": {
+						"type": "number"
+					},
+					"welcomeMessage": {
+						"type": "string"
+					},
+					"welcomeMsgRichText": {
+						"type": "string"
+					},
+					"guidelines": {
+						"type": "string",
+						"description": "Validation: guidelines must be a string."
+					},
+					"guidelineRichText": {
+						"type": "string"
+					},
+					"qniResponse": {
+						"type": "boolean"
+					},
+					"readableId": {
+						"type": "string"
+					},
+					"isApprovalRequired": {
+						"type": "boolean"
+					},
+					"discoverablity": {
+						"type": "integer",
+						"enum": [
+							0,
+							1,
+							2
+						],
+						"description": "Validation: discoverablity must be 0 (open), 1 (private) or 2 (hidden)."
+					},
+					"autoJoin": {
+						"type": "integer",
+						"enum": [
+							0,
+							1,
+							2
+						]
+					},
+					"autoJoinUserRoles": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"approvalJoinUserRoles": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"permissions": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						}
+					},
+					"postApprovalNeeded": {
+						"type": "boolean"
+					},
+					"externalLink": {
+						"type": "string"
+					},
+					"isJoiningMonetized": {
+						"type": "boolean"
+					},
+					"isPrePaymentCollected": {
+						"type": "boolean"
+					},
+					"showMessageAdmin": {
+						"type": "boolean",
+						"description": "Space only: offer a \"Message an admin\" button, since a space has no request queue."
+					},
+					"applicationForm": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The application form's questions."
+					},
+					"billingPageSettings": {
+						"type": "string"
+					},
+					"billingFaqs": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "Replace the community's FAQ library."
+					},
+					"navbarOrder": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"openJoinPlans": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						}
+					},
+					"autoJoinSpaceIds": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						},
+						"description": "Space ids every member who joins through this scope's page is added to."
+					},
+					"pinToNavbar": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "Per-feature navbar placement."
+					},
+					"childCommunityId": {
+						"type": "string"
+					},
+					"pinnedPageSource": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "What a feature's pinned page gathers."
+					}
+				},
+				"required": []
+			}
+		},
+		{
+			"method": "DELETE",
+			"path": "/api/v1/admin/community/spaces",
+			"summary": "Delete Space",
+			"description": "",
+			"scope": "admin",
+			"folder": "Spaces",
+			"params": [
+				{
+					"in": "query",
+					"name": "childCommunityId",
+					"required": true,
+					"schema": {
+						"type": "string",
+						"description": "The id of the space (or channel) to delete."
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/admin/community/spaces",
+			"summary": "All Spaces",
+			"description": "List the community's spaces (layer 1), newest first, with admin counts.",
+			"scope": "read",
+			"folder": "Spaces",
+			"params": [
+				{
+					"in": "query",
+					"name": "filter",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Validation: filter must be a non-empty string."
+					}
+				},
+				{
+					"in": "query",
+					"name": "start",
+					"required": false,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: start must be a whole number of at least 0."
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": false,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: count must be a number."
+					}
+				},
+				{
+					"in": "query",
+					"name": "id",
+					"required": false,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "parentCommunityId",
+					"required": false,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "POST",
+			"path": "/api/v1/admin/community/spaces",
+			"summary": "Create Space",
+			"description": "",
+			"scope": "admin",
+			"folder": "Spaces",
+			"params": [],
+			"body": {
+				"properties": {
+					"name": {
+						"type": "string",
+						"description": "Validation: name is required and must be at most 100 characters."
+					},
+					"parentCommunityId": {
+						"type": "string"
+					},
+					"layer": {
+						"type": "integer",
+						"enum": [
+							1,
+							2
+						],
+						"description": "Validation: layer is required: 1 (space) or 2 (channel)."
+					},
+					"adminUserId": {
+						"type": "string"
+					},
+					"classificationIds": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"size": {
+						"type": "number",
+						"description": "Validation: size must be a number."
+					},
+					"websiteLink": {
+						"type": "string"
+					},
+					"specialityIds": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"industryIds": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"visiblity": {
+						"type": "integer",
+						"enum": [
+							0,
+							1,
+							2,
+							3
+						],
+						"description": "Validation: visiblity must be 0 (public), 1 (private), 2 (hidden) or 3 (same as community)."
+					},
+					"address": {
+						"type": "string",
+						"description": "Validation: address must be a non-empty string."
+					},
+					"about": {
+						"type": "string",
+						"description": "Validation: about is required."
+					}
+				},
+				"required": [
+					"name",
+					"layer",
+					"adminUserId",
+					"classificationIds",
+					"size",
+					"visiblity",
+					"about"
+				]
+			}
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/admin/community/tokens/usage",
+			"summary": "Token Usage",
+			"description": "Token usage for the community's billing cycle: allowance, used, remaining and the cycle dates.",
+			"scope": "admin",
+			"folder": "Settings",
+			"params": [],
+			"body": null
+		},
+		{
+			"method": "PUT",
+			"path": "/api/v1/admin/community/users/remove",
+			"summary": "Remove Members",
+			"description": "",
+			"scope": "admin",
+			"folder": "Directory",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"userId": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"all": {
+						"type": "boolean",
+						"description": "Validation: all must be true or false."
+					}
+				},
+				"required": [
+					"userId",
+					"all"
+				]
+			}
+		},
+		{
+			"method": "PUT",
+			"path": "/api/v1/admin/community/users/roles",
+			"summary": "Change Roles",
+			"description": "",
+			"scope": "admin",
+			"folder": "Directory",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"userIds": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"newTag": {
+						"type": "string"
+					},
+					"oldTag": {
+						"type": "string"
+					},
+					"all": {
+						"type": "boolean",
+						"description": "Validation: all must be true or false."
+					}
+				},
+				"required": [
+					"userIds",
+					"newTag",
+					"all"
+				]
+			}
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/admin/community/users",
+			"summary": "Users List",
+			"description": "List the community's members (the directory).",
+			"scope": "read",
+			"folder": "Directory",
+			"params": [
+				{
+					"in": "query",
+					"name": "start",
+					"required": true,
+					"schema": {
+						"type": "string",
+						"description": "pagination start"
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": true,
+					"schema": {
+						"type": "string",
+						"description": "pagination count for single search"
+					}
+				},
+				{
+					"in": "query",
+					"name": "sortType",
+					"required": true,
+					"schema": {
+						"type": "string",
+						"description": "\"recent\" \"first\" \"last\" (based on when user joined)"
+					}
+				},
+				{
+					"in": "query",
+					"name": "keyword",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "any keyword in name , email, about"
+					}
+				},
+				{
+					"in": "query",
+					"name": "personName",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "search by name"
+					}
+				},
+				{
+					"in": "query",
+					"name": "title",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "title in user profile"
+					}
+				},
+				{
+					"in": "query",
+					"name": "primaryCompany",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "company name"
+					}
+				},
+				{
+					"in": "query",
+					"name": "primarySchool",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "primary school name"
+					}
+				},
+				{
+					"in": "query",
+					"name": "location",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "location name"
+					}
+				},
+				{
+					"in": "query",
+					"name": "latitude",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "longitude"
+					}
+				},
+				{
+					"in": "query",
+					"name": "longitude",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "latitude"
+					}
+				},
+				{
+					"in": "query",
+					"name": "industry[0]",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "industry Id"
+					}
+				},
+				{
+					"in": "query",
+					"name": "expertise[0]",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "expertise Id"
+					}
+				},
+				{
+					"in": "query",
+					"name": "employmentType",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "search by employment type : Full-time, Part-time, Self-employed, Freelance, Internship"
+					}
+				},
+				{
+					"in": "query",
+					"name": "expName",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "experience added"
+					}
+				},
+				{
+					"in": "query",
+					"name": "expTitle",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "title of experience"
+					}
+				},
+				{
+					"in": "query",
+					"name": "expLocation",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "experience location"
+					}
+				},
+				{
+					"in": "query",
+					"name": "expDescription",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "experience description"
+					}
+				},
+				{
+					"in": "query",
+					"name": "expStartDate",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "experience start date : timestamp"
+					}
+				},
+				{
+					"in": "query",
+					"name": "currentlyWorking",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "true if currenlty working , by default false"
+					}
+				},
+				{
+					"in": "query",
+					"name": "eduName",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "education school name"
+					}
+				},
+				{
+					"in": "query",
+					"name": "eduDegree",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "education qualification"
+					}
+				},
+				{
+					"in": "query",
+					"name": "eduFieldOfStudy",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "field of study"
+					}
+				},
+				{
+					"in": "query",
+					"name": "eduDescription",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "education description"
+					}
+				},
+				{
+					"in": "query",
+					"name": "currentlyStudying",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "if currently studying else false by default"
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "POST",
+			"path": "/api/v1/admin/community/users",
+			"summary": "Block or Unblock Member",
+			"description": "Ban (action \"block\"), unban (\"unblock\") or re-send the invite email (\"reinvite\") for one member.",
+			"scope": "write",
+			"folder": "Directory",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"userId": {
+						"type": "string"
+					},
+					"action": {
+						"type": "string",
+						"enum": [
+							"block",
+							"unblock",
+							"reinvite"
+						],
+						"description": "Validation: action must be block, unblock or reinvite."
+					}
+				},
+				"required": [
+					"userId",
+					"action"
+				]
+			}
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/admin/community/website/pages",
+			"summary": "Website Pages",
+			"description": "",
+			"scope": "read",
+			"folder": "Settings",
+			"params": [
+				{
+					"in": "query",
+					"name": "start",
+					"required": false,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: start must be 0 or more."
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": false,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: count must be 1 or more."
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/community/features",
+			"summary": "Enabled Features",
+			"description": "",
+			"scope": "read",
+			"folder": "Features",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/community/invitation/list",
+			"summary": "Invite Links List",
+			"description": "List the community's invite links (not deleted), newest first, paged by start/count, each with its role, creator, plans, how many joined through it and whether it has expired.",
+			"scope": "read",
+			"folder": "Invites",
+			"params": [
+				{
+					"in": "query",
+					"name": "start",
+					"required": true,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: start is required and must be a whole number of at least 0."
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": true,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: count is required and must be a number."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "POST",
+			"path": "/api/v1/community/invitation",
+			"summary": "Create Invite Link",
+			"description": "Create an invite link with the defaults (never expires, no limit, the Contributor role or the first role, all public plans when the community takes payments).",
+			"scope": "admin",
+			"folder": "Invites",
+			"params": [],
+			"body": null
+		},
+		{
+			"method": "PUT",
+			"path": "/api/v1/community/invitation",
+			"summary": "Edit Invite Link",
+			"description": "",
+			"scope": "write",
+			"folder": "Invites",
+			"params": [],
+			"body": {
+				"properties": {
+					"invitationLinkId": {
+						"type": "string"
+					},
+					"expiryDays": {
+						"type": "integer"
+					},
+					"limit": {
+						"type": "integer",
+						"description": "Validation: limit must be -1 (no limit) or a whole number from 1 to 100000."
+					},
+					"inviteRole": {
+						"type": "string"
+					},
+					"monetizationPlanIds": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"status": {
+						"type": "integer",
+						"enum": [
+							35,
+							36
+						],
+						"description": "Validation: status must be 35 (active) or 36 (deactivated)."
+					}
+				},
+				"required": [
+					"invitationLinkId"
+				]
+			}
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/community/one/brief",
+			"summary": "Community Details",
+			"description": "",
+			"scope": "read",
+			"folder": "Community",
+			"params": [],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/community/one",
+			"summary": "Community Profile",
+			"description": "",
+			"scope": "read",
+			"folder": "Community",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/global/analytics/member-activity",
+			"summary": "Member Activity",
+			"description": "",
+			"scope": "read",
+			"folder": "Analytics",
+			"params": [
+				{
+					"in": "query",
+					"name": "userId",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "since",
+					"required": false,
+					"schema": {
+						"type": "integer",
+						"description": "Only events at or after this time, epoch milliseconds."
+					}
+				},
+				{
+					"in": "query",
+					"name": "until",
+					"required": false,
+					"schema": {
+						"type": "integer",
+						"description": "Only events at or before this time, epoch milliseconds."
+					}
+				},
+				{
+					"in": "query",
+					"name": "start",
+					"required": false,
+					"schema": {
+						"type": "integer",
+						"description": "Offset, default 0."
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": false,
+					"schema": {
+						"type": "integer",
+						"description": "Page size 1..100, default 20 (clamped, never rejected)."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/global/hub/children",
+			"summary": "Hub Communities",
+			"description": "List the accepted child communities of the community's hub with their member counts, paged by start/count (count is clamped to 1..100, default 20).",
+			"scope": "read",
+			"folder": "Community",
+			"params": [
+				{
+					"in": "query",
+					"name": "start",
+					"required": false,
+					"schema": {
+						"type": "integer",
+						"description": "Offset, default 0."
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": false,
+					"schema": {
+						"type": "integer",
+						"description": "Page size 1..100, default 20 (clamped, never rejected)."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/global/newsletter/admin-list",
+			"summary": "Newsletter Metrics",
+			"description": "",
+			"scope": "read",
+			"folder": "Newsletter",
+			"params": [
+				{
+					"in": "query",
+					"name": "start",
+					"required": true,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: Please provide a valid start index for pagination."
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": true,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: Please specify the number of items to display per page."
+					}
+				},
+				{
+					"in": "query",
+					"name": "search",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Validation: search must be at most 200 characters."
+					}
+				},
+				{
+					"in": "query",
+					"name": "sendStatus",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"enum": [
+							"draft",
+							"sent"
+						]
+					}
+				},
+				{
+					"in": "query",
+					"name": "builderType",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"enum": [
+							"simple",
+							"custom"
+						]
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/global/newsletter/analytics",
+			"summary": "Email Analytics",
+			"description": "",
+			"scope": "read",
+			"folder": "Newsletter",
+			"params": [
+				{
+					"in": "query",
+					"name": "period",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"enum": [
+							"custom",
+							"7d",
+							"30d",
+							"90d",
+							"6m",
+							"1y"
+						],
+						"description": "Defaults to '30d'."
+					}
+				},
+				{
+					"in": "query",
+					"name": "from",
+					"required": false,
+					"schema": {
+						"type": "integer"
+					}
+				},
+				{
+					"in": "query",
+					"name": "to",
+					"required": false,
+					"schema": {
+						"type": "integer"
+					}
+				},
+				{
+					"in": "query",
+					"name": "compare",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"enum": [
+							"off",
+							"previous",
+							"yoy"
+						],
+						"description": "Defaults to 'previous'."
+					}
+				},
+				{
+					"in": "query",
+					"name": "bin",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"enum": [
+							"auto",
+							"day",
+							"week",
+							"month"
+						],
+						"description": "Defaults to 'auto'."
+					}
+				},
+				{
+					"in": "query",
+					"name": "search",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Free text over the batch subject."
+					}
+				},
+				{
+					"in": "query",
+					"name": "contentTypes",
+					"required": false,
+					"schema": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					}
+				},
+				{
+					"in": "query",
+					"name": "digestCadence",
+					"required": false,
+					"schema": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/global/newsletter/one-analytics",
+			"summary": "Newsletter Stats",
+			"description": "",
+			"scope": "read",
+			"folder": "Newsletter",
+			"params": [
+				{
+					"in": "query",
+					"name": "newsletterId",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/global/newsletter/recipients",
+			"summary": "Recipients List",
+			"description": "",
+			"scope": "read",
+			"folder": "Newsletter",
+			"params": [
+				{
+					"in": "query",
+					"name": "start",
+					"required": false,
+					"schema": {
+						"type": "integer"
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": false,
+					"schema": {
+						"type": "integer",
+						"description": "Page size — defaults to 20."
+					}
+				},
+				{
+					"in": "query",
+					"name": "sortBy",
+					"required": false,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "sortDir",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"enum": [
+							"asc",
+							"desc"
+						]
+					}
+				},
+				{
+					"in": "query",
+					"name": "newsletterId",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "filter",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"enum": [
+							"opened",
+							"clicked",
+							"all",
+							"unopened",
+							"bounced",
+							"unsubscribed"
+						],
+						"description": "Defaults to 'all'."
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "PUT",
+			"path": "/api/v1/global/newsletter/subscriber/assignList",
+			"summary": "Assign Lists",
+			"description": "",
+			"scope": "write",
+			"folder": "Lists",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"subscriberArray": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"subscriberList": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					}
+				},
+				"required": [
+					"subscriberArray",
+					"subscriberList"
+				]
+			}
+		},
+		{
+			"method": "POST",
+			"path": "/api/v1/global/newsletter/subscriber/bulk-upload-subscriber",
+			"summary": "Import Subscribers",
+			"description": "",
+			"scope": "write",
+			"folder": "Newsletter",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"subscribers": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						}
+					}
+				},
+				"required": [
+					"subscribers"
+				]
+			}
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/global/newsletter/subscriber/bulk-upload-template",
+			"summary": "Import Template",
+			"description": "",
+			"scope": "read",
+			"folder": "Newsletter",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/global/newsletter/subscriber",
+			"summary": "Get newsletter subscribers",
+			"description": "List the community's subscribers with their lists and, when the address belongs to a member, the member.",
+			"scope": "read",
+			"folder": "Newsletter",
+			"params": [
+				{
+					"in": "query",
+					"name": "start",
+					"required": true,
+					"schema": {
+						"type": "string",
+						"description": "Pagination offset (0-based)."
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": true,
+					"schema": {
+						"type": "string",
+						"description": "Page size — number of subscribers to return."
+					}
+				},
+				{
+					"in": "query",
+					"name": "status",
+					"required": false,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "keyword",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Case-insensitive search on subscriber email or name."
+					}
+				},
+				{
+					"in": "query",
+					"name": "withList",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "If true, only subscribers that have at least one subscriber list assigned."
+					}
+				},
+				{
+					"in": "query",
+					"name": "noList",
+					"required": false,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "listId",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Filter subscribers belonging to this subscriber-list ID."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "DELETE",
+			"path": "/api/v1/global/newsletter/subscriberList",
+			"summary": "Delete Lists",
+			"description": "",
+			"scope": "admin",
+			"folder": "Lists",
+			"params": [
+				{
+					"in": "query",
+					"name": "subscriberListIds",
+					"required": true,
+					"schema": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/global/newsletter/subscriberList",
+			"summary": "Get newsletter subscriber lists",
+			"description": "List the community's accepted subscriber lists, newest first, each with its number of accepted subscribers.",
+			"scope": "read",
+			"folder": "Lists",
+			"params": [],
+			"body": null
+		},
+		{
+			"method": "POST",
+			"path": "/api/v1/global/newsletter/subscriberList",
+			"summary": "Create Lists",
+			"description": "Create subscriber lists: names is 1 to 50 names of 1 to 100 characters.",
+			"scope": "write",
+			"folder": "Lists",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"names": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						},
+						"description": "Validation: names must be a non-empty list of list names."
+					}
+				},
+				"required": [
+					"names"
+				]
+			}
+		},
+		{
+			"method": "PUT",
+			"path": "/api/v1/global/newsletter/subscriberList",
+			"summary": "Rename List",
+			"description": "",
+			"scope": "write",
+			"folder": "Lists",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"subscriberListId": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string",
+						"description": "Validation: name must be a non-empty string."
+					}
+				},
+				"required": [
+					"subscriberListId",
+					"name"
+				]
+			}
+		},
+		{
+			"method": "POST",
+			"path": "/api/v1/global/newsletter/subscriber",
+			"summary": "Add newsletter subscribers",
+			"description": "",
+			"scope": "write",
+			"folder": "Newsletter",
+			"params": [],
+			"body": {
+				"properties": {
+					"emails": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"subscriberList": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					}
+				},
+				"required": [
+					"emails",
+					"subscriberList"
+				]
+			}
+		},
+		{
+			"method": "PUT",
+			"path": "/api/v1/global/newsletter/subscriber",
+			"summary": "Update Subscribers",
+			"description": "",
+			"scope": "write",
+			"folder": "Newsletter",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"status": {
+						"type": "integer",
+						"enum": [
+							1,
+							30,
+							60
+						],
+						"description": "Validation: status must be 1 (accepted), 30 (deleted) or 60 (unsubscribe)."
+					},
+					"subscribers": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						},
+						"description": "Validation: subscribers must be a list of subscriber ids."
+					}
+				},
+				"required": [
+					"status",
+					"subscribers"
+				]
+			}
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/global/newsletter",
+			"summary": "Newsletters List",
+			"description": "",
+			"scope": "read",
+			"folder": "Newsletter",
+			"params": [
+				{
+					"in": "query",
+					"name": "start",
+					"required": true,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: Please provide a valid start index for pagination."
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": true,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: Please specify the number of items to display per page."
+					}
+				},
+				{
+					"in": "query",
+					"name": "newsletterId",
+					"required": false,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "sendStatus",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"enum": [
+							"draft",
+							"sent"
+						],
+						"description": "Narrow the list to sent newsletters or to drafts."
+					}
+				},
+				{
+					"in": "query",
+					"name": "builderType",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"enum": [
+							"simple",
+							"custom"
+						]
+					}
+				},
+				{
+					"in": "query",
+					"name": "keyword",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Free-text search over title and description, case-insensitive."
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "POST",
+			"path": "/api/v1/global/newsletter",
+			"summary": "Create and Send Newsletter",
+			"description": "Create and send a simple newsletter (picked content).",
+			"scope": "admin",
+			"folder": "Newsletter",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"title": {
+						"type": "string",
+						"description": "Validation: title must be a non-empty string."
+					},
+					"description": {
+						"type": "string",
+						"description": "Validation: description must not be empty."
+					},
+					"bannerImage": {
+						"type": "string"
+					},
+					"sharedCommunities": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"overrideCompilationFor": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						},
+						"description": "Ids of communities whose combined (compiled) pinned page must not gather this item."
+					},
+					"builderType": {
+						"type": "string",
+						"enum": [
+							"simple"
+						],
+						"description": "Only \"simple\" (the default)."
+					},
+					"content": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						}
+					},
+					"subject": {
+						"type": "string",
+						"description": "Validation: subject must be a string."
+					},
+					"networkedAudience": {
+						"type": "object"
+					},
+					"subscriptionAudience": {
+						"type": "object"
+					},
+					"scheduledAt": {
+						"type": "integer",
+						"description": "Send later: epoch milliseconds, UTC, 5 minutes to 365 days ahead."
+					},
+					"scheduledTimezone": {
+						"type": "string"
+					},
+					"hideFromDiscover": {
+						"type": "boolean",
+						"description": "true keeps the newsletter out of Discover."
+					}
+				},
+				"required": [
+					"title",
+					"description",
+					"sharedCommunities",
+					"networkedAudience",
+					"subscriptionAudience",
+					"content"
+				]
+			}
+		},
+		{
+			"method": "PUT",
+			"path": "/api/v1/global/newsletter",
+			"summary": "Edit Newsletter",
+			"description": "",
+			"scope": "write",
+			"folder": "Newsletter",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"newsletterId": {
+						"type": "string"
+					},
+					"title": {
+						"type": "string",
+						"description": "Validation: title must be a non-empty string."
+					},
+					"description": {
+						"type": "string",
+						"description": "Validation: description must not be empty."
+					},
+					"bannerImage": {
+						"type": "string"
+					},
+					"sharedCommunities": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"overrideCompilationFor": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						},
+						"description": "Ids of communities whose combined (compiled) pinned page must not gather this item."
+					},
+					"subject": {
+						"type": "string",
+						"description": "Validation: subject must be a string."
+					}
+				},
+				"required": [
+					"newsletterId"
+				]
+			}
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/global/offers/{offerId}/reviews",
+			"summary": "Offer Reviews",
+			"description": "The reviews of one offer (id in the path), newest first, 20 per page from start, with the average stars and the total.",
+			"scope": "read",
+			"folder": "Offers",
+			"params": [
+				{
+					"in": "path",
+					"name": "offerId",
+					"required": true,
+					"schema": {
+						"type": "string",
+						"description": "The id of the offer."
+					}
+				},
+				{
+					"in": "query",
+					"name": "start",
+					"required": false,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: start must be a whole number of at least 0."
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": false,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: count must be a whole number of at least 1 (a page holds 20 offers)."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/global/offers/{offerId}",
+			"summary": "Offer Details",
+			"description": "",
+			"scope": "read",
+			"folder": "Offers",
+			"params": [
+				{
+					"in": "path",
+					"name": "offerId",
+					"required": true,
+					"schema": {
+						"type": "string",
+						"description": "The id of the offer."
+					}
+				},
+				{
+					"in": "query",
+					"name": "showDeleted",
+					"required": false,
+					"schema": {
+						"type": "boolean"
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "PUT",
+			"path": "/api/v1/global/offers/{offerId}",
+			"summary": "Edit Offer",
+			"description": "",
+			"scope": "admin",
+			"folder": "Offers",
+			"params": [
+				{
+					"in": "path",
+					"name": "offerId",
+					"required": true,
+					"schema": {
+						"type": "string",
+						"description": "The id of the offer."
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"name": {
+						"type": "string",
+						"description": "Validation: name must not be blank."
+					},
+					"description": {
+						"type": "string",
+						"description": "Validation: description must be text."
+					},
+					"productDetails": {
+						"type": "string"
+					},
+					"productDetailsRichText": {
+						"type": "string"
+					},
+					"ctaButtonText": {
+						"type": "string"
+					},
+					"price": {
+						"type": "number",
+						"description": "Validation: price must be an amount of at least 0 in major units (e.g."
+					},
+					"seatsType": {
+						"type": "string",
+						"enum": [
+							"LIMITED",
+							"UNLIMITED"
+						]
+					},
+					"seatsCount": {
+						"type": "integer"
+					},
+					"unitType": {
+						"type": "string"
+					},
+					"postPurchaseRedirectUrl": {
+						"type": "string"
+					},
+					"productPageSlug": {
+						"type": "string"
+					},
+					"confirmationEmailSnippet": {
+						"type": "string"
+					},
+					"enableReviews": {
+						"type": "boolean"
+					},
+					"sendReviewRequestAfterDays": {
+						"type": "integer"
+					},
+					"sendEmailReceipt": {
+						"type": "boolean"
+					},
+					"hideFromDiscover": {
+						"type": "boolean"
+					},
+					"coverImageId": {
+						"type": "string"
+					},
+					"contentType": {
+						"type": "string",
+						"enum": [
+							"PAID_POST",
+							"EVENT",
+							"COURSE",
+							"NEWSLETTER",
+							"CAREER_OPPORTUNITY",
+							"COMPANY_SERVICE",
+							"FUNDRAISING",
+							"POLL",
+							"SURVEY",
+							"LINK",
+							"FILE_DOWNLOAD"
+						]
+					},
+					"spaceId": {
+						"type": "string"
+					},
+					"postId": {
+						"type": "string"
+					},
+					"eventId": {
+						"type": "string"
+					},
+					"courseId": {
+						"type": "string"
+					},
+					"newsletterId": {
+						"type": "string"
+					},
+					"jobId": {
+						"type": "string"
+					},
+					"serviceId": {
+						"type": "string"
+					},
+					"fundraisingId": {
+						"type": "string"
+					},
+					"mediaCenterId": {
+						"type": "string"
+					},
+					"billingType": {
+						"type": "string",
+						"enum": [
+							"FREE",
+							"PAID"
+						]
+					},
+					"publish": {
+						"type": "boolean"
+					}
+				},
+				"required": []
+			}
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/global/offers",
+			"summary": "Offers List",
+			"description": "",
+			"scope": "read",
+			"folder": "Offers",
+			"params": [
+				{
+					"in": "query",
+					"name": "start",
+					"required": false,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: start must be a whole number of at least 0."
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": false,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: count must be a whole number of at least 1 (a page holds 20 offers)."
+					}
+				},
+				{
+					"in": "query",
+					"name": "contentType",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"enum": [
+							"PAID_POST",
+							"EVENT",
+							"COURSE",
+							"NEWSLETTER",
+							"CAREER_OPPORTUNITY",
+							"COMPANY_SERVICE",
+							"FUNDRAISING",
+							"POLL",
+							"SURVEY",
+							"LINK",
+							"FILE_DOWNLOAD"
+						]
+					}
+				},
+				{
+					"in": "query",
+					"name": "billingType",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"enum": [
+							"FREE",
+							"PAID"
+						]
+					}
+				},
+				{
+					"in": "query",
+					"name": "status",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"enum": [
+							"live",
+							"draft"
+						]
+					}
+				},
+				{
+					"in": "query",
+					"name": "myOffer",
+					"required": false,
+					"schema": {
+						"type": "boolean"
+					}
+				},
+				{
+					"in": "query",
+					"name": "search",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "name / description contains (case-insensitive)."
+					}
+				},
+				{
+					"in": "query",
+					"name": "fromDate",
+					"required": false,
+					"schema": {
+						"type": "integer"
+					}
+				},
+				{
+					"in": "query",
+					"name": "toDate",
+					"required": false,
+					"schema": {
+						"type": "integer"
+					}
+				},
+				{
+					"in": "query",
+					"name": "showDeleted",
+					"required": false,
+					"schema": {
+						"type": "boolean",
+						"description": "admin-only: show archived/deleted offers instead."
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "POST",
+			"path": "/api/v1/global/offers",
+			"summary": "Create Offer",
+			"description": "",
+			"scope": "admin",
+			"folder": "Offers",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"excludeFromCompilation": {
+						"type": "boolean",
+						"description": "Keep this item off its parent community's combined (compiled) pinned page."
+					},
+					"contentType": {
+						"type": "string",
+						"enum": [
+							"PAID_POST",
+							"EVENT",
+							"COURSE",
+							"NEWSLETTER",
+							"CAREER_OPPORTUNITY",
+							"COMPANY_SERVICE",
+							"FUNDRAISING",
+							"POLL",
+							"SURVEY",
+							"LINK",
+							"FILE_DOWNLOAD"
+						]
+					},
+					"name": {
+						"type": "string",
+						"description": "Validation: name is required and must not be blank."
+					},
+					"productPageSlug": {
+						"type": "string"
+					},
+					"billingType": {
+						"type": "string",
+						"enum": [
+							"FREE",
+							"PAID"
+						]
+					},
+					"isDraft": {
+						"type": "boolean"
+					},
+					"description": {
+						"type": "string",
+						"description": "Validation: description must be text."
+					},
+					"productDetails": {
+						"type": "string"
+					},
+					"productDetailsRichText": {
+						"type": "string"
+					},
+					"ctaButtonText": {
+						"type": "string"
+					},
+					"price": {
+						"type": "number",
+						"description": "Validation: price must be an amount of at least 0 in major units (e.g."
+					},
+					"seatsType": {
+						"type": "string",
+						"enum": [
+							"LIMITED",
+							"UNLIMITED"
+						]
+					},
+					"seatsCount": {
+						"type": "integer"
+					},
+					"unitType": {
+						"type": "string"
+					},
+					"postPurchaseRedirectUrl": {
+						"type": "string"
+					},
+					"confirmationEmailSnippet": {
+						"type": "string"
+					},
+					"enableReviews": {
+						"type": "boolean"
+					},
+					"sendReviewRequestAfterDays": {
+						"type": "integer"
+					},
+					"sendEmailReceipt": {
+						"type": "boolean"
+					},
+					"hideFromDiscover": {
+						"type": "boolean"
+					},
+					"coverImageId": {
+						"type": "string"
+					},
+					"spaceId": {
+						"type": "string"
+					},
+					"postId": {
+						"type": "string"
+					},
+					"eventId": {
+						"type": "string"
+					},
+					"courseId": {
+						"type": "string"
+					},
+					"newsletterId": {
+						"type": "string"
+					},
+					"jobId": {
+						"type": "string"
+					},
+					"serviceId": {
+						"type": "string"
+					},
+					"fundraisingId": {
+						"type": "string"
+					},
+					"mediaCenterId": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"contentType",
+					"name",
+					"billingType"
+				]
+			}
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/global/posts/one",
+			"summary": "Post Details",
+			"description": "Get one post by its id (id): the same card the feed lists, with its author, counts, media, shared item, poll or survey.",
+			"scope": "read",
+			"folder": "Post",
+			"params": [
+				{
+					"in": "query",
+					"name": "id",
+					"required": true,
+					"schema": {
+						"type": "string",
+						"description": "Validation: id must be an id."
+					}
+				},
+				{
+					"in": "query",
+					"name": "checkReportedPost",
+					"required": false,
+					"schema": {
+						"type": "boolean"
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/global/tags/community",
+			"summary": "Roles List",
+			"description": "",
+			"scope": "read",
+			"folder": "Directory",
+			"params": [],
+			"body": null
+		},
+		{
+			"method": "DELETE",
+			"path": "/api/v1/moderator/post/decline",
+			"summary": "Reject Pending Item",
+			"description": "",
+			"scope": "admin",
+			"folder": "Moderation",
+			"params": [
+				{
+					"in": "query",
+					"name": "postId",
+					"required": false,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "reportType",
+					"required": true,
+					"schema": {
+						"type": "integer",
+						"enum": [
+							0,
+							1,
+							2,
+							3,
+							4
+						]
+					}
+				},
+				{
+					"in": "query",
+					"name": "serviceId",
+					"required": false,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "jobId",
+					"required": false,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "eventId",
+					"required": false,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "fundRaisingId",
+					"required": false,
+					"schema": {
+						"type": "string"
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "DELETE",
+			"path": "/api/v1/moderator/post",
+			"summary": "Remove Reported Item",
+			"description": "",
+			"scope": "admin",
+			"folder": "Moderation",
+			"params": [
+				{
+					"in": "query",
+					"name": "postId",
+					"required": false,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "reportType",
+					"required": true,
+					"schema": {
+						"type": "integer",
+						"enum": [
+							0,
+							1,
+							2,
+							3,
+							4
+						]
+					}
+				},
+				{
+					"in": "query",
+					"name": "serviceId",
+					"required": false,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "jobId",
+					"required": false,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "eventId",
+					"required": false,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "fundRaisingId",
+					"required": false,
+					"schema": {
+						"type": "string"
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "POST",
+			"path": "/api/v1/moderator/post",
+			"summary": "Keep Reported Item",
+			"description": "",
+			"scope": "admin",
+			"folder": "Moderation",
+			"params": [],
+			"body": {
+				"properties": {
+					"postId": {
+						"type": "string"
+					},
+					"reportType": {
+						"type": "integer",
+						"enum": [
+							0,
+							1,
+							2,
+							3,
+							4
+						]
+					},
+					"serviceId": {
+						"type": "string"
+					},
+					"jobId": {
+						"type": "string"
+					},
+					"eventId": {
+						"type": "string"
+					},
+					"fundRaisingId": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"reportType"
+				]
+			}
+		},
+		{
+			"method": "DELETE",
+			"path": "/api/v1/oppurtunity/fundraising",
+			"summary": "Delete Fundraiser",
+			"description": "",
+			"scope": "write",
+			"folder": "Fundraising Initiatives",
+			"params": [
+				{
+					"in": "query",
+					"name": "fundId",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/oppurtunity/fundraising",
+			"summary": "Fundraising Initiatives List",
+			"description": "",
+			"scope": "read",
+			"folder": "Fundraising Initiatives",
+			"params": [
+				{
+					"in": "query",
+					"name": "start",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceId",
+					"required": true,
+					"schema": {
+						"type": "string",
+						"description": "Required only when fetching for a space."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "POST",
+			"path": "/api/v1/oppurtunity/fundraising",
+			"summary": "Create Fundraiser",
+			"description": "Post a fundraiser in the community (or in a space, with the spaceid header).",
+			"scope": "write",
+			"folder": "Fundraising Initiatives",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"excludeFromCompilation": {
+						"type": "boolean",
+						"description": "Keep this item off its parent community's combined (compiled) pinned page."
+					},
+					"fundraisingType": {
+						"type": "string"
+					},
+					"roundType": {
+						"type": "string"
+					},
+					"companyName": {
+						"type": "string"
+					},
+					"companyAbout": {
+						"type": "string"
+					},
+					"companyAboutRichText": {
+						"type": "string"
+					},
+					"companyLogo": {
+						"type": "string"
+					},
+					"companyWebsite": {
+						"type": "string"
+					},
+					"websiteLink": {
+						"type": "object"
+					},
+					"attachmentLink": {
+						"type": "object"
+					},
+					"ctaButtonLayout": {
+						"type": "object"
+					},
+					"email": {
+						"type": "string",
+						"description": "Validation: email must be an email address."
+					},
+					"mobile": {
+						"type": "string",
+						"description": "Validation: mobile must be a phone number."
+					},
+					"theAsk": {
+						"type": "string"
+					},
+					"theAskRichText": {
+						"type": "string"
+					},
+					"media": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						},
+						"description": "Validation: media must be an array of file ids."
+					},
+					"hideFromDiscover": {
+						"type": "boolean"
+					},
+					"registrationLink": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						}
+					},
+					"suppressNotifications": {
+						"type": "boolean"
+					},
+					"pendingStatus": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"fundraisingType",
+					"companyAbout",
+					"theAsk"
+				]
+			}
+		},
+		{
+			"method": "PUT",
+			"path": "/api/v1/oppurtunity/fundraising",
+			"summary": "Edit Fundraiser",
+			"description": "",
+			"scope": "write",
+			"folder": "Fundraising Initiatives",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"fundingId": {
+						"type": "string"
+					},
+					"fundraisingType": {
+						"type": "string"
+					},
+					"roundType": {
+						"type": "string"
+					},
+					"companyName": {
+						"type": "string"
+					},
+					"companyAbout": {
+						"type": "string"
+					},
+					"companyAboutRichText": {
+						"type": "string"
+					},
+					"companyLogo": {
+						"type": "string"
+					},
+					"companyWebsite": {
+						"type": "string"
+					},
+					"websiteLink": {
+						"type": "object"
+					},
+					"attachmentLink": {
+						"type": "object"
+					},
+					"ctaButtonLayout": {
+						"type": "object"
+					},
+					"email": {
+						"type": "string",
+						"description": "Validation: email must be an email address."
+					},
+					"mobile": {
+						"type": "string",
+						"description": "Validation: mobile must be a phone number."
+					},
+					"theAsk": {
+						"type": "string"
+					},
+					"theAskRichText": {
+						"type": "string"
+					},
+					"media": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						},
+						"description": "Validation: media must be an array of file ids."
+					},
+					"hideFromDiscover": {
+						"type": "boolean"
+					},
+					"registrationLink": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						}
+					}
+				},
+				"required": [
+					"fundingId",
+					"fundraisingType",
+					"companyAbout",
+					"theAsk"
+				]
+			}
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/oppurtunity/jobs/applicants",
+			"summary": "Job Applicants",
+			"description": "",
+			"scope": "read",
+			"folder": "Career Opportunities",
+			"params": [
+				{
+					"in": "query",
+					"name": "jobId",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "start",
+					"required": false,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: start must be a whole number of at least 0."
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": false,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: count must be a whole number of at least 0."
+					}
+				},
+				{
+					"in": "query",
+					"name": "filter",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Validation: filter must be text of at most 200 characters."
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "DELETE",
+			"path": "/api/v1/oppurtunity/jobs",
+			"summary": "Delete Job",
+			"description": "",
+			"scope": "write",
+			"folder": "Career Opportunities",
+			"params": [
+				{
+					"in": "query",
+					"name": "jobId",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/oppurtunity/jobs",
+			"summary": "Career Opportunities",
+			"description": "",
+			"scope": "read",
+			"folder": "Career Opportunities",
+			"params": [
+				{
+					"in": "query",
+					"name": "start",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceId",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Required only when fetching for a space."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "POST",
+			"path": "/api/v1/oppurtunity/jobs",
+			"summary": "Post Job",
+			"description": "Post a job in the community (or in a space, with the spaceid header).",
+			"scope": "write",
+			"folder": "Career Opportunities",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"excludeFromCompilation": {
+						"type": "boolean",
+						"description": "Keep this item off its parent community's combined (compiled) pinned page."
+					},
+					"title": {
+						"type": "string",
+						"description": "Validation: title is required and must not be blank."
+					},
+					"jobDescription": {
+						"type": "string"
+					},
+					"richText": {
+						"type": "string"
+					},
+					"industry": {
+						"type": "string",
+						"description": "Validation: industry must be an industry id."
+					},
+					"contactEmail": {
+						"type": "string"
+					},
+					"jobLink": {
+						"type": "string"
+					},
+					"jobTypeId": {
+						"type": "string"
+					},
+					"vacancies": {
+						"type": "number",
+						"description": "Validation: vacancies must be a number of at least 0."
+					},
+					"fixedSalary": {
+						"type": "integer"
+					},
+					"yearsOfExperience": {
+						"type": "string"
+					},
+					"salaryTypeId": {
+						"type": "string"
+					},
+					"salaryCurrencyId": {
+						"type": "string"
+					},
+					"salaryDurationId": {
+						"type": "string"
+					},
+					"companyName": {
+						"type": "string"
+					},
+					"companyLocation": {
+						"type": "string"
+					},
+					"companyAddress": {
+						"type": "string"
+					},
+					"companyWebsite": {
+						"type": "string"
+					},
+					"companyImage": {
+						"type": "string"
+					},
+					"companyId": {
+						"type": "string"
+					},
+					"hideFromDiscover": {
+						"type": "boolean"
+					},
+					"isHideApply": {
+						"type": "boolean"
+					},
+					"registrationLink": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						}
+					},
+					"websiteLink": {
+						"type": "object"
+					},
+					"attachmentLink": {
+						"type": "object"
+					},
+					"ctaButtonLayout": {
+						"type": "object"
+					},
+					"suppressNotifications": {
+						"type": "boolean"
+					},
+					"pendingStatus": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"title",
+					"jobDescription",
+					"jobTypeId"
+				]
+			}
+		},
+		{
+			"method": "PUT",
+			"path": "/api/v1/oppurtunity/jobs",
+			"summary": "Edit Job",
+			"description": "",
+			"scope": "write",
+			"folder": "Career Opportunities",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"jobId": {
+						"type": "string"
+					},
+					"title": {
+						"type": "string",
+						"description": "Validation: title is required and must not be blank."
+					},
+					"jobDescription": {
+						"type": "string"
+					},
+					"richText": {
+						"type": "string"
+					},
+					"industry": {
+						"type": "string",
+						"description": "Validation: industry must be an industry id."
+					},
+					"contactEmail": {
+						"type": "string"
+					},
+					"jobLink": {
+						"type": "string"
+					},
+					"jobTypeId": {
+						"type": "string"
+					},
+					"fixedSalary": {
+						"type": "integer"
+					},
+					"yearsOfExperience": {
+						"type": "string"
+					},
+					"vacancies": {
+						"type": "number",
+						"description": "Validation: vacancies must be a number of at least 0."
+					},
+					"salaryTypeId": {
+						"type": "string"
+					},
+					"salaryCurrencyId": {
+						"type": "string"
+					},
+					"salaryDurationId": {
+						"type": "string"
+					},
+					"companyName": {
+						"type": "string"
+					},
+					"companyLocation": {
+						"type": "string"
+					},
+					"companyAddress": {
+						"type": "string"
+					},
+					"companyWebsite": {
+						"type": "string"
+					},
+					"companyImage": {
+						"type": "string"
+					},
+					"companyId": {
+						"type": "string"
+					},
+					"hideFromDiscover": {
+						"type": "boolean"
+					},
+					"isHideApply": {
+						"type": "boolean"
+					},
+					"registrationLink": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						}
+					},
+					"websiteLink": {
+						"type": "object"
+					},
+					"attachmentLink": {
+						"type": "object"
+					},
+					"ctaButtonLayout": {
+						"type": "object"
+					}
+				},
+				"required": [
+					"jobId",
+					"title",
+					"jobDescription",
+					"jobTypeId"
+				]
+			}
+		},
+		{
+			"method": "DELETE",
+			"path": "/api/v1/oppurtunity/services",
+			"summary": "Delete Service",
+			"description": "",
+			"scope": "write",
+			"folder": "Company and Services",
+			"params": [
+				{
+					"in": "query",
+					"name": "serviceId",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/oppurtunity/services",
+			"summary": "Company and Services List",
+			"description": "",
+			"scope": "read",
+			"folder": "Company and Services",
+			"params": [
+				{
+					"in": "query",
+					"name": "start",
+					"required": true,
+					"schema": {
+						"type": "string",
+						"description": "Required"
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": true,
+					"schema": {
+						"type": "string",
+						"description": "Required"
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceId",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Required only when fetching for a space."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "POST",
+			"path": "/api/v1/oppurtunity/services",
+			"summary": "Add Service",
+			"description": "List a company service in the community (or in a space, with the spaceid header).",
+			"scope": "write",
+			"folder": "Company and Services",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"excludeFromCompilation": {
+						"type": "boolean",
+						"description": "Keep this item off its parent community's combined (compiled) pinned page."
+					},
+					"companyName": {
+						"type": "string"
+					},
+					"companyAbout": {
+						"type": "string"
+					},
+					"companyAboutRichText": {
+						"type": "string"
+					},
+					"companyLogo": {
+						"type": "string"
+					},
+					"industry": {
+						"type": "string",
+						"description": "Validation: industry must be an industry id."
+					},
+					"media": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						},
+						"description": "Validation: media must be an array of file ids."
+					},
+					"location": {
+						"type": "string",
+						"description": "Validation: location must be text."
+					},
+					"companyWebsite": {
+						"type": "string"
+					},
+					"websiteLink": {
+						"type": "object"
+					},
+					"attachmentLink": {
+						"type": "object"
+					},
+					"ctaButtonLayout": {
+						"type": "object"
+					},
+					"email": {
+						"type": "string",
+						"description": "Validation: email must be an email address."
+					},
+					"mobile": {
+						"type": "string",
+						"description": "Validation: mobile must be a phone number."
+					},
+					"hideFromDiscover": {
+						"type": "boolean"
+					},
+					"registrationLink": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						}
+					},
+					"suppressNotifications": {
+						"type": "boolean"
+					},
+					"pendingStatus": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"companyName",
+					"companyAbout"
+				]
+			}
+		},
+		{
+			"method": "PUT",
+			"path": "/api/v1/oppurtunity/services",
+			"summary": "Edit Service",
+			"description": "",
+			"scope": "write",
+			"folder": "Company and Services",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"serviceId": {
+						"type": "string"
+					},
+					"companyName": {
+						"type": "string"
+					},
+					"companyAbout": {
+						"type": "string"
+					},
+					"companyAboutRichText": {
+						"type": "string"
+					},
+					"companyLogo": {
+						"type": "string"
+					},
+					"industry": {
+						"type": "string",
+						"description": "Validation: industry must be an industry id."
+					},
+					"media": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						},
+						"description": "Validation: media must be an array of file ids."
+					},
+					"location": {
+						"type": "string",
+						"description": "Validation: location must be text."
+					},
+					"companyWebsite": {
+						"type": "string"
+					},
+					"websiteLink": {
+						"type": "object"
+					},
+					"attachmentLink": {
+						"type": "object"
+					},
+					"ctaButtonLayout": {
+						"type": "object"
+					},
+					"email": {
+						"type": "string",
+						"description": "Validation: email must be an email address."
+					},
+					"mobile": {
+						"type": "string",
+						"description": "Validation: mobile must be a phone number."
+					},
+					"hideFromDiscover": {
+						"type": "boolean"
+					},
+					"registrationLink": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						}
+					}
+				},
+				"required": [
+					"serviceId",
+					"companyName",
+					"companyAbout"
+				]
+			}
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/polls/download",
+			"summary": "Poll Results",
+			"description": "Results of a closed poll.",
+			"scope": "read",
+			"folder": "Polls",
+			"params": [
+				{
+					"in": "query",
+					"name": "pollId",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "fileType",
+					"required": true,
+					"schema": {
+						"type": "integer",
+						"enum": [
+							0,
+							1,
+							2
+						]
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "PUT",
+			"path": "/api/v1/polls/end",
+			"summary": "End Poll",
+			"description": "",
+			"scope": "write",
+			"folder": "Polls",
+			"params": [],
+			"body": {
+				"properties": {
+					"pollId": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"pollId"
+				]
+			}
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/polls",
+			"summary": "Polls List",
+			"description": "Paging: start (default 0, 0 or more) and count (a key's default is 20, clamped to 1 to 100).",
+			"scope": "read",
+			"folder": "Polls",
+			"params": [
+				{
+					"in": "query",
+					"name": "start",
+					"required": false,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: start must be a number of 0 or more."
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": false,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: count must be a number of 0 or more."
+					}
+				},
+				{
+					"in": "query",
+					"name": "pollId",
+					"required": false,
+					"schema": {
+						"type": "string"
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "POST",
+			"path": "/api/v1/polls",
+			"summary": "Create Polls",
+			"description": "",
+			"scope": "write",
+			"folder": "Polls",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceId",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "If need to post to a Space , by default will be posted to community feed."
+					}
+				},
+				{
+					"in": "header",
+					"name": "userid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"headText": {
+						"type": "string"
+					},
+					"options": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						}
+					},
+					"startTime": {
+						"type": "integer"
+					},
+					"endTime": {
+						"type": "integer"
+					},
+					"communities": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"hideFromDiscover": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"headText",
+					"options",
+					"startTime",
+					"endTime",
+					"communities",
+					"hideFromDiscover"
+				]
+			}
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/posts/comment/like",
+			"summary": "Comment Likes",
+			"description": "",
+			"scope": "read",
+			"folder": "Post",
+			"params": [
+				{
+					"in": "query",
+					"name": "commentId",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "start",
+					"required": true,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: start must be a whole number of at least 0."
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": true,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: count must be a number."
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/posts/comment/report",
+			"summary": "Comment Reports",
+			"description": "",
+			"scope": "admin",
+			"folder": "Post",
+			"params": [
+				{
+					"in": "query",
+					"name": "commentId",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "start",
+					"required": true,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: start must be a whole number of at least 0."
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": true,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: count must be a number."
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "DELETE",
+			"path": "/api/v1/posts/comment",
+			"summary": "Delete Comment",
+			"description": "",
+			"scope": "write",
+			"folder": "Post",
+			"params": [
+				{
+					"in": "query",
+					"name": "commentId",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/posts/comment",
+			"summary": "Get Post Comments",
+			"description": "",
+			"scope": "read",
+			"folder": "Post",
+			"params": [
+				{
+					"in": "query",
+					"name": "postId",
+					"required": true,
+					"schema": {
+						"type": "string",
+						"description": "Required"
+					}
+				},
+				{
+					"in": "query",
+					"name": "start",
+					"required": true,
+					"schema": {
+						"type": "string",
+						"description": "Required"
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": true,
+					"schema": {
+						"type": "string",
+						"description": "Required"
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "POST",
+			"path": "/api/v1/posts/comment",
+			"summary": "Add Comments to Post",
+			"description": "",
+			"scope": "write",
+			"folder": "Post",
+			"params": [
+				{
+					"in": "header",
+					"name": "userid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"comment": {
+						"type": "string"
+					},
+					"postId": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"comment",
+					"postId"
+				]
+			}
+		},
+		{
+			"method": "POST",
+			"path": "/api/v1/posts/external",
+			"summary": "Post to Feed",
+			"description": "",
+			"scope": "write",
+			"folder": "Post",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceId",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				},
+				{
+					"in": "header",
+					"name": "userid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"postType": {
+						"type": "integer",
+						"enum": [
+							2,
+							8,
+							9,
+							10,
+							11,
+							12
+						]
+					},
+					"text": {
+						"type": "string"
+					},
+					"media": {
+						"type": "object"
+					},
+					"communities": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"hideFromDiscover": {
+						"type": "boolean"
+					},
+					"timeStamp": {
+						"type": "integer"
+					}
+				},
+				"required": [
+					"postType",
+					"text",
+					"communities"
+				]
+			}
+		},
+		{
+			"method": "DELETE",
+			"path": "/api/v1/posts/like",
+			"summary": "Unlike Post",
+			"description": "",
+			"scope": "write",
+			"folder": "Post",
+			"params": [
+				{
+					"in": "query",
+					"name": "postId",
+					"required": true,
+					"schema": {
+						"type": "string",
+						"description": "Validation: Invalid Post ID."
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/posts/like",
+			"summary": "Post Likes",
+			"description": "",
+			"scope": "read",
+			"folder": "Post",
+			"params": [
+				{
+					"in": "query",
+					"name": "start",
+					"required": true,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: start must be a whole number of at least 0."
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": true,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: count must be a number."
+					}
+				},
+				{
+					"in": "query",
+					"name": "postId",
+					"required": true,
+					"schema": {
+						"type": "string",
+						"description": "Validation: Invalid Post ID."
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "POST",
+			"path": "/api/v1/posts/like",
+			"summary": "Like Post",
+			"description": "",
+			"scope": "write",
+			"folder": "Post",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"postId": {
+						"type": "string",
+						"description": "Validation: Invalid Post ID."
+					}
+				},
+				"required": [
+					"postId"
+				]
+			}
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/posts/report",
+			"summary": "Post Reports",
+			"description": "",
+			"scope": "admin",
+			"folder": "Post",
+			"params": [
+				{
+					"in": "query",
+					"name": "postId",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "start",
+					"required": true,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: start must be a whole number of at least 0."
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": true,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: count must be a number."
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "POST",
+			"path": "/api/v1/posts/share",
+			"summary": "Share Post",
+			"description": "",
+			"scope": "write",
+			"folder": "Post",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"postId": {
+						"type": "string",
+						"description": "Validation: Invalid Post ID."
+					},
+					"title": {
+						"type": "string",
+						"description": "Validation: title must not be empty."
+					},
+					"communityIds": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"hideFromDiscover": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"postId",
+					"communityIds"
+				]
+			}
+		},
+		{
+			"method": "POST",
+			"path": "/api/v1/posts/upload/media",
+			"summary": "Upload Media",
+			"description": "Upload one file (multipart form field file) for use in a post; the answer is the file's address, { url }, and nothing else (no upload id).",
+			"scope": "write",
+			"folder": "Feed",
+			"params": [
+				{
+					"in": "header",
+					"name": "userid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"file": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"file"
+				]
+			}
+		},
+		{
+			"method": "DELETE",
+			"path": "/api/v1/posts",
+			"summary": "Delete Post",
+			"description": "",
+			"scope": "write",
+			"folder": "Post",
+			"params": [
+				{
+					"in": "query",
+					"name": "postId",
+					"required": true,
+					"schema": {
+						"type": "string",
+						"description": "Validation: Invalid Post ID."
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/posts",
+			"summary": "Feed Post List",
+			"description": "List the posts of the community feed, newest first (pinned posts first on the first page), paged by start and count.",
+			"scope": "read",
+			"folder": "Post",
+			"params": [
+				{
+					"in": "query",
+					"name": "start",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "postType",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceId",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "If feed from any specific space is needed , by default commuity feed will be fetched"
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "PUT",
+			"path": "/api/v1/posts",
+			"summary": "Edit Post",
+			"description": "Edit a post.",
+			"scope": "write",
+			"folder": "Post",
+			"params": [],
+			"body": {
+				"properties": {
+					"overrideCompilationFor": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						},
+						"description": "Ids of communities whose combined (compiled) pinned page must not gather this item."
+					},
+					"postId": {
+						"type": "string",
+						"description": "Validation: Invalid Post ID."
+					},
+					"text": {
+						"type": "string",
+						"description": "Validation: text must not be empty."
+					},
+					"richText": {
+						"type": "string"
+					},
+					"url": {
+						"type": "string",
+						"description": "Validation: url must not be empty."
+					},
+					"location": {
+						"type": "string",
+						"description": "Validation: location must not be empty."
+					},
+					"images": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						},
+						"description": "Validation: images must be an array of file ids."
+					},
+					"file": {
+						"type": "string",
+						"description": "Validation: file must be a file id."
+					},
+					"fileDescription": {
+						"type": "string"
+					},
+					"videoLink": {
+						"type": "string"
+					},
+					"communities": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						},
+						"description": "Validation: communities must name at least one community or space id."
+					},
+					"timeStamp": {
+						"type": "number"
+					},
+					"pin": {
+						"type": "boolean",
+						"description": "Validation: pin must be true or false."
+					},
+					"hideFromDiscover": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"postId",
+					"communities"
+				]
+			}
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/profile/view",
+			"summary": "User Profile",
+			"description": "",
+			"scope": "read",
+			"folder": "User Profile",
+			"params": [
+				{
+					"in": "query",
+					"name": "userId",
+					"required": true,
+					"schema": {
+						"type": "string",
+						"description": "Required (Whether details for logged in user or any other user is needed)"
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/profile/visits",
+			"summary": "Profile Visits",
+			"description": "",
+			"scope": "read",
+			"folder": "User Profile",
+			"params": [
+				{
+					"in": "query",
+					"name": "start",
+					"required": true,
+					"schema": {
+						"type": "string",
+						"description": "Required"
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": true,
+					"schema": {
+						"type": "string",
+						"description": "Required"
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/profile",
+			"summary": "My Profile",
+			"description": "",
+			"scope": "read",
+			"folder": "User Profile",
+			"params": [],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/surveys/download",
+			"summary": "Survey Results",
+			"description": "Results of a closed survey.",
+			"scope": "read",
+			"folder": "Surveys",
+			"params": [
+				{
+					"in": "query",
+					"name": "surveyId",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "fileType",
+					"required": true,
+					"schema": {
+						"type": "integer",
+						"enum": [
+							0,
+							1,
+							2
+						]
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "PUT",
+			"path": "/api/v1/surveys/end",
+			"summary": "End Survey",
+			"description": "",
+			"scope": "write",
+			"folder": "Surveys",
+			"params": [],
+			"body": {
+				"properties": {
+					"surveyId": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"surveyId"
+				]
+			}
+		},
+		{
+			"method": "GET",
+			"path": "/api/v1/surveys",
+			"summary": "Surveys List",
+			"description": "Paging: start (default 0, 0 or more) and count (a key's default is 20, clamped to 1 to 100).",
+			"scope": "read",
+			"folder": "Surveys",
+			"params": [
+				{
+					"in": "query",
+					"name": "start",
+					"required": false,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: start must be a number of 0 or more."
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": false,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: count must be a number of 0 or more."
+					}
+				},
+				{
+					"in": "query",
+					"name": "surveyId",
+					"required": false,
+					"schema": {
+						"type": "string"
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "POST",
+			"path": "/api/v1/surveys",
+			"summary": "Create Surveys",
+			"description": "",
+			"scope": "write",
+			"folder": "Surveys",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceId",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "If posting to a space , otheriwse will be posted to community feed by default."
+					}
+				},
+				{
+					"in": "header",
+					"name": "userid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"questions": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						}
+					},
+					"startTime": {
+						"type": "integer"
+					},
+					"endTime": {
+						"type": "integer"
+					},
+					"communities": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"hideFromDiscover": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"questions",
+					"startTime",
+					"endTime",
+					"communities",
+					"hideFromDiscover"
+				]
+			}
+		},
+		{
+			"method": "GET",
+			"path": "/events/analytics",
+			"summary": "Event Analytics",
+			"description": "",
+			"scope": "read",
+			"folder": "Events",
+			"params": [
+				{
+					"in": "query",
+					"name": "eventId",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "POST",
+			"path": "/events/publish",
+			"summary": "Publish Event",
+			"description": "",
+			"scope": "write",
+			"folder": "Events",
+			"params": [
+				{
+					"in": "header",
+					"name": "userid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"eventId": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"eventId"
+				]
+			}
+		},
+		{
+			"method": "POST",
+			"path": "/events/register",
+			"summary": "Register for Event",
+			"description": "",
+			"scope": "write",
+			"folder": "Events",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"eventId": {
+						"type": "string"
+					},
+					"type": {
+						"type": "integer",
+						"enum": [
+							0,
+							1
+						],
+						"description": "Validation: type is required and must be 0 (going) or 1 (interested)."
+					},
+					"answers": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						}
+					}
+				},
+				"required": [
+					"eventId",
+					"type"
+				]
+			}
+		},
+		{
+			"method": "GET",
+			"path": "/events/users/export",
+			"summary": "Export Attendees",
+			"description": "",
+			"scope": "admin",
+			"folder": "Events",
+			"params": [
+				{
+					"in": "query",
+					"name": "eventId",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "keyword",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Validation: keyword must be text."
+					}
+				},
+				{
+					"in": "query",
+					"name": "responseType",
+					"required": true,
+					"schema": {
+						"type": "integer",
+						"enum": [
+							0,
+							1
+						]
+					}
+				},
+				{
+					"in": "query",
+					"name": "source",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"enum": [
+							"dropdown",
+							"joinLink",
+							"checkout"
+						]
+					}
+				},
+				{
+					"in": "query",
+					"name": "answerFilters",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/events/users",
+			"summary": "Event Attendees",
+			"description": "",
+			"scope": "read",
+			"folder": "Events",
+			"params": [
+				{
+					"in": "query",
+					"name": "start",
+					"required": true,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: start is required and must be a whole number of at least 0."
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": true,
+					"schema": {
+						"type": "integer",
+						"description": "Validation: count is required and must be a number of 0 or more."
+					}
+				},
+				{
+					"in": "query",
+					"name": "eventId",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "keyword",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Validation: keyword must be text of at most 20 characters."
+					}
+				},
+				{
+					"in": "query",
+					"name": "responseType",
+					"required": true,
+					"schema": {
+						"type": "array",
+						"items": {
+							"type": "integer",
+							"enum": [
+								0,
+								1
+							]
+						},
+						"description": "Required."
+					}
+				},
+				{
+					"in": "query",
+					"name": "status",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"enum": [
+							"registered",
+							"attended",
+							"not_attended"
+						]
+					}
+				},
+				{
+					"in": "query",
+					"name": "source",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"enum": [
+							"dropdown",
+							"joinLink",
+							"checkout"
+						]
+					}
+				},
+				{
+					"in": "query",
+					"name": "answerFilters",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "DELETE",
+			"path": "/events",
+			"summary": "Delete Event",
+			"description": "",
+			"scope": "write",
+			"folder": "Events",
+			"params": [
+				{
+					"in": "query",
+					"name": "eventId",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "recurrenceOption",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/events",
+			"summary": "Event List",
+			"description": "",
+			"scope": "read",
+			"folder": "Events",
+			"params": [
+				{
+					"in": "query",
+					"name": "start",
+					"required": true,
+					"schema": {
+						"type": "string",
+						"description": "Required"
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": true,
+					"schema": {
+						"type": "string",
+						"description": "Required"
+					}
+				},
+				{
+					"in": "query",
+					"name": "apiType",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "filterType[0]",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceId",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Required only when fetching for a space."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "POST",
+			"path": "/events",
+			"summary": "Event Post",
+			"description": "Create an event, and its feed post, in the key's community (or in the spaces named by community, which must belong to it).",
+			"scope": "write",
+			"folder": "Events",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceId",
+					"required": false,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "header",
+					"name": "userid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"name": {
+						"type": "string"
+					},
+					"community": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"description": {
+						"type": "string"
+					},
+					"richText": {
+						"type": "string"
+					},
+					"settings": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						}
+					},
+					"startTime": {
+						"type": "integer"
+					},
+					"endTime": {
+						"type": "integer"
+					},
+					"type": {
+						"type": "integer"
+					},
+					"registrationLink": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"hideFromDiscover": {
+						"type": "boolean"
+					},
+					"eventFormatType": {
+						"type": "integer"
+					},
+					"isHideInterestedGoing": {
+						"type": "boolean"
+					},
+					"isHideAddToCalender": {
+						"type": "boolean"
+					},
+					"isHideShare": {
+						"type": "boolean"
+					},
+					"recurrenceRule": {
+						"type": "object"
+					},
+					"timezone": {
+						"type": "object"
+					}
+				},
+				"required": [
+					"name",
+					"community",
+					"description",
+					"richText",
+					"settings",
+					"startTime",
+					"endTime",
+					"type",
+					"registrationLink",
+					"hideFromDiscover",
+					"eventFormatType",
+					"isHideInterestedGoing",
+					"isHideAddToCalender",
+					"isHideShare",
+					"recurrenceRule",
+					"timezone"
+				]
+			}
+		},
+		{
+			"method": "PUT",
+			"path": "/events",
+			"summary": "Edit Events",
+			"description": "",
+			"scope": "write",
+			"folder": "Events",
+			"params": [],
+			"body": {
+				"properties": {
+					"eventId": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"community": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"description": {
+						"type": "string"
+					},
+					"richText": {
+						"type": "string"
+					},
+					"settings": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						}
+					},
+					"startTime": {
+						"type": "integer"
+					},
+					"endTime": {
+						"type": "integer"
+					},
+					"type": {
+						"type": "integer"
+					},
+					"registrationLink": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"hideFromDiscover": {
+						"type": "boolean"
+					},
+					"eventFormatType": {
+						"type": "integer"
+					},
+					"isHideInterestedGoing": {
+						"type": "boolean"
+					},
+					"isHideAddToCalender": {
+						"type": "boolean"
+					},
+					"isHideShare": {
+						"type": "boolean"
+					},
+					"recurrenceRule": {
+						"type": "object"
+					},
+					"timezone": {
+						"type": "object"
+					},
+					"recurrenceOption": {
+						"type": "integer"
+					}
+				},
+				"required": [
+					"eventId",
+					"name",
+					"community",
+					"description",
+					"richText",
+					"settings",
+					"startTime",
+					"endTime",
+					"type",
+					"registrationLink",
+					"hideFromDiscover",
+					"eventFormatType",
+					"isHideInterestedGoing",
+					"isHideAddToCalender",
+					"isHideShare",
+					"recurrenceRule",
+					"timezone",
+					"recurrenceOption"
+				]
+			}
+		},
+		{
+			"method": "POST",
+			"path": "/mcenter/v1/folder",
+			"summary": "Create Folder",
+			"description": "",
+			"scope": "write",
+			"folder": "Media Center",
+			"params": [
+				{
+					"in": "header",
+					"name": "userid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"isCommunityCollection": {
+						"type": "boolean"
+					},
+					"folderName": {
+						"type": "string"
+					},
+					"parentFolderId": {
+						"type": "string"
+					},
+					"description": {
+						"type": "string",
+						"description": "Validation: description must be text."
+					}
+				},
+				"required": [
+					"isCommunityCollection",
+					"folderName"
+				]
+			}
+		},
+		{
+			"method": "POST",
+			"path": "/mcenter/v1/general/link",
+			"summary": "Add Web Link",
+			"description": "",
+			"scope": "write",
+			"folder": "Media Center",
+			"params": [
+				{
+					"in": "header",
+					"name": "userid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"name": {
+						"type": "string",
+						"description": "Validation: name is required: the title of the link."
+					},
+					"url": {
+						"type": "string",
+						"description": "Validation: url is required: the web link."
+					},
+					"parentFolder": {
+						"type": "string"
+					},
+					"description": {
+						"type": "string",
+						"description": "Validation: description must be text."
+					}
+				},
+				"required": [
+					"name",
+					"url"
+				]
+			}
+		},
+		{
+			"method": "GET",
+			"path": "/mcenter/v1/get",
+			"summary": "Get Resources",
+			"description": "Paging: start (0 or more) and count (a key's is clamped to 1 to 100).",
+			"scope": "read",
+			"folder": "Media Center",
+			"params": [
+				{
+					"in": "query",
+					"name": "start",
+					"required": true,
+					"schema": {
+						"type": "string",
+						"description": "Pagination start point"
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": true,
+					"schema": {
+						"type": "string",
+						"description": "Pagination entity count"
+					}
+				},
+				{
+					"in": "query",
+					"name": "data[0]",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "data[1]",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "data[2]",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "data[3]",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "data[4]",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "data[5]",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "communityCollection",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "sortBy",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "orderBy",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "startDate",
+					"required": false,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "endDate",
+					"required": false,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "withTag",
+					"required": false,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "noTag",
+					"required": false,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "keyFilter",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "To be used for searching the media center file"
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceId",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Required only when fetching for a space."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "POST",
+			"path": "/mcenter/v1/link",
+			"summary": "Add Video Link",
+			"description": "",
+			"scope": "write",
+			"folder": "Media Center",
+			"params": [
+				{
+					"in": "header",
+					"name": "userid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"excludeFromCompilation": {
+						"type": "boolean",
+						"description": "Keep this item off its parent community's combined (compiled) pinned page."
+					},
+					"name": {
+						"type": "string",
+						"description": "Validation: name must be text."
+					},
+					"url": {
+						"type": "string",
+						"description": "Validation: url is required: the link of the video."
+					},
+					"parentFolder": {
+						"type": "string"
+					},
+					"description": {
+						"type": "string",
+						"description": "Validation: description must be text."
+					}
+				},
+				"required": [
+					"url"
+				]
+			}
+		},
+		{
+			"method": "GET",
+			"path": "/mcenter/v1/media/downloads",
+			"summary": "Media Downloads",
+			"description": "",
+			"scope": "read",
+			"folder": "Media Center",
+			"params": [
+				{
+					"in": "query",
+					"name": "mediaId",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "since",
+					"required": false,
+					"schema": {
+						"type": "integer",
+						"description": "Only downloads at or after this time, epoch milliseconds."
+					}
+				},
+				{
+					"in": "query",
+					"name": "until",
+					"required": false,
+					"schema": {
+						"type": "integer",
+						"description": "Only downloads at or before this time, epoch milliseconds."
+					}
+				},
+				{
+					"in": "query",
+					"name": "start",
+					"required": false,
+					"schema": {
+						"type": "integer"
+					}
+				},
+				{
+					"in": "query",
+					"name": "count",
+					"required": false,
+					"schema": {
+						"type": "integer"
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "POST",
+			"path": "/mcenter/v1/mediaTags",
+			"summary": "Set Media Tags",
+			"description": "",
+			"scope": "write",
+			"folder": "Media Center",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"tags": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						},
+						"description": "Validation: tags is required: a list of tag ids."
+					},
+					"mediaCenterId": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					}
+				},
+				"required": [
+					"tags",
+					"mediaCenterId"
+				]
+			}
+		},
+		{
+			"method": "PUT",
+			"path": "/mcenter/v1/move",
+			"summary": "Move Media",
+			"description": "",
+			"scope": "admin",
+			"folder": "Media Center",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"mediaCenterIds": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"parentFolderId": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"mediaCenterIds"
+				]
+			}
+		},
+		{
+			"method": "PUT",
+			"path": "/mcenter/v1/pintotop",
+			"summary": "Pin Media",
+			"description": "",
+			"scope": "write",
+			"folder": "Media Center",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"mediaCenterId": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"mediaCenterId"
+				]
+			}
+		},
+		{
+			"method": "DELETE",
+			"path": "/mcenter/v1/remove",
+			"summary": "Delete Media",
+			"description": "Delete an item; deleting a folder deletes everything in it.",
+			"scope": "admin",
+			"folder": "Media Center",
+			"params": [
+				{
+					"in": "query",
+					"name": "mediaCenterId",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "PUT",
+			"path": "/mcenter/v1/rename",
+			"summary": "Rename Media",
+			"description": "",
+			"scope": "write",
+			"folder": "Media Center",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"mediaCenterId": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string",
+						"description": "Validation: Please Provide Valid Media Title."
+					},
+					"description": {
+						"type": "string",
+						"description": "Validation: description must be text."
+					}
+				},
+				"required": [
+					"mediaCenterId",
+					"name"
+				]
+			}
+		},
+		{
+			"method": "POST",
+			"path": "/mcenter/v1/share",
+			"summary": "Share Media",
+			"description": "",
+			"scope": "write",
+			"folder": "Media Center",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"mediaCenterId": {
+						"type": "string"
+					},
+					"caption": {
+						"type": "string",
+						"description": "Validation: caption must be text."
+					},
+					"description": {
+						"type": "string",
+						"description": "Validation: description must be text."
+					},
+					"communityIds": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"text": {
+						"type": "string",
+						"description": "Validation: text must be text."
+					},
+					"richText": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"mediaCenterId",
+					"communityIds"
+				]
+			}
+		},
+		{
+			"method": "GET",
+			"path": "/mcenter/v1/tags",
+			"summary": "Media Tags",
+			"description": "List the community's media tags with the number of live items carrying each; search filters by name (case-insensitive).",
+			"scope": "read",
+			"folder": "Media Center",
+			"params": [
+				{
+					"in": "query",
+					"name": "search",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Validation: search must be text."
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "POST",
+			"path": "/mcenter/v1/thumbnail",
+			"summary": "Set Thumbnail",
+			"description": "",
+			"scope": "write",
+			"folder": "Media Center",
+			"params": [
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"mediaCenterId": {
+						"type": "string"
+					},
+					"thumbnailId": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"mediaCenterId",
+					"thumbnailId"
+				]
+			}
+		},
+		{
+			"method": "POST",
+			"path": "/mcenter/v1/upload",
+			"summary": "Upload File",
+			"description": "",
+			"scope": "write",
+			"folder": "Media Center",
+			"params": [
+				{
+					"in": "header",
+					"name": "userid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				},
+				{
+					"in": "header",
+					"name": "spaceid",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "Optional."
+					}
+				}
+			],
+			"body": {
+				"properties": {
+					"file": {
+						"type": "string",
+						"description": "The file: an image or a document (.doc .docx .pdf .ppt .pptx .xls .xlsx), at most 20 MB."
+					},
+					"parentFolder": {
+						"type": "string",
+						"description": "Optional."
+					},
+					"description": {
+						"type": "string",
+						"description": "Optional."
+					}
+				},
+				"required": [
+					"file"
+				]
+			}
+		},
+		{
+			"method": "GET",
+			"path": "/stripe/monetization/accounts",
+			"summary": "Stripe Account",
+			"description": "",
+			"scope": "read",
+			"folder": "Monetization",
+			"params": [],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/stripe/monetization/plans",
+			"summary": "Plans List",
+			"description": "The community's membership plans with their prices (amounts in major units, lowercase currency).",
+			"scope": "read",
+			"folder": "Plans",
+			"params": [
+				{
+					"in": "query",
+					"name": "location",
+					"required": true,
+					"schema": {
+						"type": "string",
+						"description": "Required"
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/stripe/monetization/purchases/invoice",
+			"summary": "Sale Invoice",
+			"description": "",
+			"scope": "read",
+			"folder": "Monetization",
+			"params": [
+				{
+					"in": "query",
+					"name": "purchaseId",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "kind",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"enum": [
+							"membership",
+							"offer"
+						],
+						"description": "Validation: kind must be membership or offer."
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/stripe/monetization/purchases",
+			"summary": "Sales List",
+			"description": "",
+			"scope": "read",
+			"folder": "Monetization",
+			"params": [
+				{
+					"in": "query",
+					"name": "userId",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"description": "One member's history instead of the whole community."
+					}
+				},
+				{
+					"in": "query",
+					"name": "status",
+					"required": false,
+					"schema": {
+						"type": "integer",
+						"enum": [
+							0,
+							1,
+							2,
+							3,
+							4
+						],
+						"description": "Validation: status must be 0 (all), 1 (active), 2 (cancelled), 3 (refunded) or 4 (superseded)."
+					}
+				},
+				{
+					"in": "query",
+					"name": "kind",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"enum": [
+							"membership",
+							"offer"
+						],
+						"description": "Validation: kind must be membership or offer."
+					}
+				},
+				{
+					"in": "query",
+					"name": "limit",
+					"required": false,
+					"schema": {
+						"type": "integer",
+						"description": "Page size."
+					}
+				},
+				{
+					"in": "query",
+					"name": "offset",
+					"required": false,
+					"schema": {
+						"type": "integer"
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "POST",
+			"path": "/stripe/monetization/refund-requests/decide",
+			"summary": "Decide Refund",
+			"description": "",
+			"scope": "paymentsWrite",
+			"folder": "Refund Requests",
+			"params": [],
+			"body": {
+				"properties": {
+					"requestId": {
+						"type": "string"
+					},
+					"decision": {
+						"type": "string",
+						"enum": [
+							"approve",
+							"decline"
+						],
+						"description": "Validation: decision must be approve or decline."
+					},
+					"note": {
+						"type": "string",
+						"description": "Shown to the member."
+					}
+				},
+				"required": [
+					"requestId",
+					"decision"
+				]
+			}
+		},
+		{
+			"method": "GET",
+			"path": "/stripe/monetization/refund-requests",
+			"summary": "Refund Requests List",
+			"description": "The community's refund requests across the community and its spaces, newest first.",
+			"scope": "read",
+			"folder": "Refund Requests",
+			"params": [
+				{
+					"in": "query",
+					"name": "status",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"enum": [
+							"pending",
+							"approved",
+							"declined"
+						],
+						"description": "Validation: status must be pending, approved or declined."
+					}
+				},
+				{
+					"in": "query",
+					"name": "kind",
+					"required": false,
+					"schema": {
+						"type": "string",
+						"enum": [
+							"offer",
+							"plan"
+						],
+						"description": "Validation: kind must be plan or offer."
+					}
+				},
+				{
+					"in": "query",
+					"name": "userId",
+					"required": false,
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "limit",
+					"required": false,
+					"schema": {
+						"type": "integer"
+					}
+				},
+				{
+					"in": "query",
+					"name": "start",
+					"required": false,
+					"schema": {
+						"type": "integer"
+					}
+				}
+			],
+			"body": null
+		},
+		{
+			"method": "GET",
+			"path": "/stripe/monetization/subscriptions/one",
+			"summary": "Subscription Details",
+			"description": "One subscription (a membership sale) by id: the same unit the purchases list returns (member, plan, amount in major units with a lowercase currency, status, refund, price, next payment, scope).",
+			"scope": "read",
+			"folder": "Monetization",
+			"params": [
+				{
+					"in": "query",
+					"name": "id",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				}
+			],
+			"body": null
+		}
+	]
+}

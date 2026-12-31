@@ -1,0 +1,10 @@
+{
+	"node": "n8n-nodes-networked.networkedTrigger",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Communication", "Marketing & Content"],
+	"resources": {
+		"credentialDocumentation": [{ "url": "https://github.com/Networked-International/n8n-nodes-networked#credentials" }],
+		"primaryDocumentation": [{ "url": "https://github.com/Networked-International/n8n-nodes-networked#readme" }]
+	}
+}

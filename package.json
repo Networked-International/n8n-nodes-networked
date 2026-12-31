@@ -1,0 +1,54 @@
+{
+    "name": "n8n-nodes-networked",
+    "version": "0.1.0",
+    "description": "Networked community nodes for n8n: trigger on community events and call the Networked API",
+    "license": "MIT",
+    "homepage": "https://github.com/Networked-International/n8n-nodes-networked",
+    "keywords": [
+        "n8n-community-node-package",
+        "n8n",
+        "networked",
+        "community"
+    ],
+    "author": {
+        "name": "Networked",
+        "email": "abhi.chaturvedi@networked.co"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/Networked-International/n8n-nodes-networked.git"
+    },
+    "scripts": {
+        "build": "n8n-node build",
+        "build:watch": "tsc --watch",
+        "dev": "n8n-node dev",
+        "lint": "n8n-node lint",
+        "lint:fix": "n8n-node lint --fix",
+        "prepublishOnly": "n8n-node prerelease",
+        "test": "npm run build && node --test test/*.test.js"
+    },
+    "files": [
+        "dist",
+        "!dist/tsconfig.tsbuildinfo"
+    ],
+    "n8n": {
+        "n8nNodesApiVersion": 1,
+        "strict": true,
+        "credentials": [
+            "dist/credentials/NetworkedApi.credentials.js"
+        ],
+        "nodes": [
+            "dist/nodes/Networked/Networked.node.js",
+            "dist/nodes/NetworkedTrigger/NetworkedTrigger.node.js"
+        ]
+    },
+    "devDependencies": {
+        "@n8n/node-cli": "1.7.4",
+        "eslint": "9.32.0",
+        "prettier": "3.6.2",
+        "typescript": "5.9.2"
+    },
+    "peerDependencies": {
+        "n8n-workflow": "*"
+    }
+}
