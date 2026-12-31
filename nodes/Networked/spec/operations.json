@@ -166,7 +166,7 @@
 			"method": "POST",
 			"path": "/api/v1/admin/community/feedbacks",
 			"summary": "Reply to Feedback",
-			"description": "Reply to Feedback",
+			"description": "Answer a member's feedback (feedbackId): action \"acknowledge\" sends them a thank-you notification, \"message\" sends message (required, not blank) as a reply.",
 			"scope": "write",
 			"folder": "Feedback",
 			"params": [],
@@ -231,7 +231,7 @@
 			"method": "DELETE",
 			"path": "/api/v1/admin/community/groups/category",
 			"summary": "Delete Space Category",
-			"description": "Delete Space Category",
+			"description": "Delete a space category named by categoryId.",
 			"scope": "admin",
 			"folder": "Spaces",
 			"params": [
@@ -434,7 +434,7 @@
 			"method": "DELETE",
 			"path": "/api/v1/admin/community/invites",
 			"summary": "Revoke Invites",
-			"description": "Revoke Invites",
+			"description": "Revoke email invites: inviteId is one id or a comma-separated list.",
 			"scope": "write",
 			"folder": "Invites",
 			"params": [
@@ -453,7 +453,7 @@
 			"method": "GET",
 			"path": "/api/v1/admin/community/invites",
 			"summary": "Invites List",
-			"description": "Invites List",
+			"description": "List the community's email invites, newest first: statusFilter pending (default), accepted or rejected; paged by start/count.",
 			"scope": "read",
 			"folder": "Invites",
 			"params": [
@@ -773,7 +773,7 @@
 			"method": "GET",
 			"path": "/api/v1/admin/community/profanity/reportedby",
 			"summary": "Reporters List",
-			"description": "Reporters List",
+			"description": "List who reported a post (postId) across the community and its spaces, and why, newest first, paged by start and count.",
 			"scope": "admin",
 			"folder": "Moderation",
 			"params": [
@@ -1068,7 +1068,7 @@
 			"method": "PUT",
 			"path": "/api/v1/admin/community/spaces/one",
 			"summary": "Update Settings",
-			"description": "Update Settings",
+			"description": "Update the community's settings, or a space's when childCommunityId (or the spaceid header) names one.",
 			"scope": "admin",
 			"folder": "Settings",
 			"params": [
@@ -2679,7 +2679,7 @@
 			"method": "PUT",
 			"path": "/api/v1/global/newsletter/subscriberList",
 			"summary": "Rename List",
-			"description": "Rename List",
+			"description": "Rename a subscriber list (subscriberListId, name of 1 to 100 characters).",
 			"scope": "write",
 			"folder": "Lists",
 			"params": [
@@ -2785,7 +2785,7 @@
 			"method": "GET",
 			"path": "/api/v1/global/newsletter",
 			"summary": "Newsletters List",
-			"description": "Newsletters List",
+			"description": "List newsletters (start, count, optional sendStatus draft or sent, builderType simple or custom, keyword) or read one in full with newsletterId (its content items included).",
 			"scope": "read",
 			"folder": "Newsletter",
 			"params": [
@@ -2953,7 +2953,7 @@
 			"method": "PUT",
 			"path": "/api/v1/global/newsletter",
 			"summary": "Edit Newsletter",
-			"description": "Edit Newsletter",
+			"description": "Edit a simple newsletter: only the fields sent change (title, description, bannerImage, sharedCommunities, overrideCompilationFor, subject).",
 			"scope": "write",
 			"folder": "Newsletter",
 			"params": [
@@ -3524,7 +3524,7 @@
 			"method": "DELETE",
 			"path": "/api/v1/moderator/post/decline",
 			"summary": "Reject Pending Item",
-			"description": "Reject Pending Item",
+			"description": "Reject an item waiting for approval (postId, or serviceId, jobId, eventId, fundRaisingId with the matching reportType 0 to 4, as query parameters): its status becomes Declined and its author is notified.",
 			"scope": "admin",
 			"folder": "Moderation",
 			"params": [
@@ -3590,7 +3590,7 @@
 			"method": "DELETE",
 			"path": "/api/v1/moderator/post",
 			"summary": "Remove Reported Item",
-			"description": "Remove Reported Item",
+			"description": "Remove a reported item (postId, or serviceId, jobId, eventId, fundRaisingId with the matching reportType 0 to 4, as query parameters) from the communities that reported it: the moderator's \"remove\" when a report is upheld.",
 			"scope": "admin",
 			"folder": "Moderation",
 			"params": [
@@ -3656,7 +3656,7 @@
 			"method": "POST",
 			"path": "/api/v1/moderator/post",
 			"summary": "Keep Reported Item",
-			"description": "Keep Reported Item",
+			"description": "Approve an item waiting for approval, or keep a reported item (postId, or serviceId, jobId, eventId, fundRaisingId with the matching reportType 0 to 4, in the body): its status becomes Accepted, the reports against it in the community are dismissed (status Declined) and its author is notified.",
 			"scope": "admin",
 			"folder": "Moderation",
 			"params": [],
@@ -3950,7 +3950,7 @@
 			"method": "GET",
 			"path": "/api/v1/oppurtunity/jobs/applicants",
 			"summary": "Job Applicants",
-			"description": "Job Applicants",
+			"description": "The applicants of one job (jobId), newest first, paged by start and count (at most 100 under a key), filter narrows by name.",
 			"scope": "read",
 			"folder": "Career Opportunities",
 			"params": [
@@ -4743,7 +4743,7 @@
 			"method": "GET",
 			"path": "/api/v1/posts/comment/report",
 			"summary": "Comment Reports",
-			"description": "Comment Reports",
+			"description": "List who reported a comment (commentId) in the key's community and why, newest first, paged by start and count.",
 			"scope": "admin",
 			"folder": "Post",
 			"params": [
@@ -4954,7 +4954,7 @@
 			"method": "DELETE",
 			"path": "/api/v1/posts/like",
 			"summary": "Unlike Post",
-			"description": "Unlike Post",
+			"description": "Remove the key user's like from a post (postId, a query parameter); the answer is the post's like count.",
 			"scope": "write",
 			"folder": "Post",
 			"params": [
@@ -5030,7 +5030,7 @@
 			"method": "POST",
 			"path": "/api/v1/posts/like",
 			"summary": "Like Post",
-			"description": "Like Post",
+			"description": "Like a post (postId) as the key's user; the answer is the post's like count.",
 			"scope": "write",
 			"folder": "Post",
 			"params": [
@@ -5060,7 +5060,7 @@
 			"method": "GET",
 			"path": "/api/v1/posts/report",
 			"summary": "Post Reports",
-			"description": "Post Reports",
+			"description": "List who reported a post (postId) in the key's community and why, newest first, paged by start and count.",
 			"scope": "admin",
 			"folder": "Post",
 			"params": [
@@ -5106,7 +5106,7 @@
 			"method": "POST",
 			"path": "/api/v1/posts/share",
 			"summary": "Share Post",
-			"description": "Share Post",
+			"description": "Share a post (named by postId) to one or more communities or spaces (communityIds, at least one) as a new post of the acting member, with an optional title as its text.",
 			"scope": "write",
 			"folder": "Post",
 			"params": [
@@ -5150,7 +5150,7 @@
 			"method": "POST",
 			"path": "/api/v1/posts/upload/media",
 			"summary": "Upload Media",
-			"description": "Upload Media",
+			"description": "Uploads one file (image, video, PDF …) and answers with its hosted url and its fileId.",
 			"scope": "write",
 			"folder": "Feed",
 			"params": [
@@ -5535,7 +5535,7 @@
 			"method": "GET",
 			"path": "/events/analytics",
 			"summary": "Event Analytics",
-			"description": "Event Analytics",
+			"description": "Counts for one event (eventId): registered members and guests, who joined the Live or Huddle call (members, guests, anonymous), the registration source breakdown, a registration timeline, the average lead time in days and the answer distribution of each choice question of the registration form.",
 			"scope": "read",
 			"folder": "Events",
 			"params": [
@@ -5601,7 +5601,7 @@
 			"method": "POST",
 			"path": "/events/register",
 			"summary": "Register for Event",
-			"description": "Register for Event",
+			"description": "Respond to an event as the key's user: eventId and type (0 going, 1 interested) in the body.",
 			"scope": "write",
 			"folder": "Events",
 			"params": [
@@ -6009,7 +6009,7 @@
 			"method": "PUT",
 			"path": "/events",
 			"summary": "Edit Events",
-			"description": "Edit Events",
+			"description": "Updates an existing event by eventId.",
 			"scope": "write",
 			"folder": "Events",
 			"params": [],
@@ -6105,7 +6105,7 @@
 			"method": "POST",
 			"path": "/mcenter/v1/folder",
 			"summary": "Create Folder",
-			"description": "Create Folder",
+			"description": "Create a folder (folderName, optional description) in the community collection (isCommunityCollection true) or the admin collection, optionally inside parentFolderId of the same collection.",
 			"scope": "write",
 			"folder": "Media Center",
 			"params": [
@@ -6154,7 +6154,7 @@
 			"method": "POST",
 			"path": "/mcenter/v1/general/link",
 			"summary": "Add Web Link",
-			"description": "Add Web Link",
+			"description": "Add a web link (name is its title, url an http, https or ftp address) to the library, optionally inside parentFolder.",
 			"scope": "write",
 			"folder": "Media Center",
 			"params": [
@@ -6471,7 +6471,7 @@
 			"method": "POST",
 			"path": "/mcenter/v1/mediaTags",
 			"summary": "Set Media Tags",
-			"description": "Set Media Tags",
+			"description": "Set the tags of items: each item in mediaCenterId gets exactly the tags in tags (existing tag ids of the community; they replace the item's earlier tags).",
 			"scope": "write",
 			"folder": "Media Center",
 			"params": [
@@ -6511,7 +6511,7 @@
 			"method": "PUT",
 			"path": "/mcenter/v1/move",
 			"summary": "Move Media",
-			"description": "Move Media",
+			"description": "Move items (mediaCenterIds) into a folder (parentFolderId, none for the top level), in the same collection and never into themselves or below themselves.",
 			"scope": "admin",
 			"folder": "Media Center",
 			"params": [
@@ -6641,7 +6641,7 @@
 			"method": "POST",
 			"path": "/mcenter/v1/share",
 			"summary": "Share Media",
-			"description": "Share Media",
+			"description": "Share an image, a video or a file of the library as a new feed post of the acting user in the given communities or spaces (communityIds).",
 			"scope": "write",
 			"folder": "Media Center",
 			"params": [
@@ -6754,7 +6754,7 @@
 			"method": "POST",
 			"path": "/mcenter/v1/upload",
 			"summary": "Upload File",
-			"description": "Upload File",
+			"description": "Upload one image or document (multipart, part file, at most 20 MB; optional text fields parentFolder and description) into the library.",
 			"scope": "write",
 			"folder": "Media Center",
 			"params": [
