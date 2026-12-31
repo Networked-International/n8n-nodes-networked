@@ -4,7 +4,7 @@
 			"method": "POST",
 			"path": "/api/v1/admin/community/addExternalUsers",
 			"summary": "Add New Users to Community",
-			"description": "",
+			"description": "Allows community owners to register external users into the platform with defined roles and optional plans.",
 			"scope": "write",
 			"folder": "User Authentication",
 			"params": [],
@@ -40,7 +40,7 @@
 			"method": "GET",
 			"path": "/api/v1/admin/community/analytics",
 			"summary": "Community Analytics",
-			"description": "",
+			"description": "Provides community-wide analytics including member stats, content interactions, and role-wise distributions.",
 			"scope": "read",
 			"folder": "Analytics",
 			"params": [
@@ -69,7 +69,7 @@
 			"method": "POST",
 			"path": "/api/v1/admin/community/comped-access/grant",
 			"summary": "Grant Free Access",
-			"description": "",
+			"description": "Gives a member free access to a paid plan or to an offer.",
 			"scope": "admin",
 			"folder": "Free Access",
 			"params": [],
@@ -84,7 +84,7 @@
 							"offer",
 							"plan"
 						],
-						"description": "Validation: kind must be plan or offer."
+						"description": "Kind must be plan or offer."
 					},
 					"planId": {
 						"type": "string",
@@ -109,7 +109,7 @@
 			"method": "POST",
 			"path": "/api/v1/admin/community/comped-access/remove",
 			"summary": "Remove Free Access",
-			"description": "",
+			"description": "Remove Free Access",
 			"scope": "admin",
 			"folder": "Free Access",
 			"params": [],
@@ -121,7 +121,7 @@
 							"offer",
 							"plan"
 						],
-						"description": "Validation: kind must be plan or offer."
+						"description": "Kind must be plan or offer."
 					},
 					"purchaseId": {
 						"type": "string",
@@ -138,7 +138,7 @@
 			"method": "GET",
 			"path": "/api/v1/admin/community/feedbacks",
 			"summary": "Feedback List",
-			"description": "",
+			"description": "Feedback List",
 			"scope": "admin",
 			"folder": "Feedback",
 			"params": [
@@ -148,7 +148,7 @@
 					"required": false,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: start must be a whole number of at least 0."
+						"description": "Start must be a whole number of at least 0."
 					}
 				},
 				{
@@ -166,7 +166,7 @@
 			"method": "POST",
 			"path": "/api/v1/admin/community/feedbacks",
 			"summary": "Reply to Feedback",
-			"description": "",
+			"description": "Answer a member's feedback (feedbackId): action \"acknowledge\" sends them a thank-you notification, \"message\" sends message (required, not blank) as a reply.",
 			"scope": "write",
 			"folder": "Feedback",
 			"params": [],
@@ -181,11 +181,11 @@
 							"acknowledge",
 							"message"
 						],
-						"description": "Validation: action is required: acknowledge or message."
+						"description": "Action is required: acknowledge or message."
 					},
 					"message": {
 						"type": "string",
-						"description": "Validation: message must not be blank."
+						"description": "Message must not be blank."
 					}
 				},
 				"required": [
@@ -216,7 +216,7 @@
 				"properties": {
 					"about": {
 						"type": "string",
-						"description": "Validation: about is required (it may be empty)."
+						"description": "About is required (it may be empty)."
 					},
 					"richText": {
 						"type": "string"
@@ -231,7 +231,7 @@
 			"method": "DELETE",
 			"path": "/api/v1/admin/community/groups/category",
 			"summary": "Delete Space Category",
-			"description": "",
+			"description": "Delete a space category named by categoryId.",
 			"scope": "admin",
 			"folder": "Spaces",
 			"params": [
@@ -260,7 +260,7 @@
 					"required": true,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: start is required and must be a whole number of at least 0."
+						"description": "Start is required and must be a whole number of at least 0."
 					}
 				},
 				{
@@ -277,7 +277,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "Validation: filter must be at most 20 characters."
+						"description": "Filter must be at most 20 characters."
 					}
 				},
 				{
@@ -303,7 +303,7 @@
 				"properties": {
 					"name": {
 						"type": "string",
-						"description": "Validation: name is required."
+						"description": "Name is required."
 					}
 				},
 				"required": [
@@ -315,7 +315,7 @@
 			"method": "PUT",
 			"path": "/api/v1/admin/community/groups/settings",
 			"summary": "Set Space Landing Pages",
-			"description": "",
+			"description": "Set Space Landing Pages",
 			"scope": "admin",
 			"folder": "Spaces",
 			"params": [
@@ -348,7 +348,7 @@
 			"method": "DELETE",
 			"path": "/api/v1/admin/community/groups/users",
 			"summary": "Remove users from Space",
-			"description": "Remove members from the space named by the spaceid header.",
+			"description": "Allows external clients to remove one or more users from a specific space.",
 			"scope": "write",
 			"folder": "Community",
 			"params": [
@@ -375,7 +375,7 @@
 			"method": "POST",
 			"path": "/api/v1/admin/community/groups/users",
 			"summary": "Add Users to Space",
-			"description": "Add members to the space named by the spaceid header.",
+			"description": "Allows external clients to add one or more existing community members to a specific group (space) under that community.",
 			"scope": "write",
 			"folder": "Community",
 			"params": [
@@ -405,7 +405,7 @@
 			"method": "POST",
 			"path": "/api/v1/admin/community/invites/emails",
 			"summary": "Send email invites",
-			"description": "",
+			"description": "Sends invitation emails to one or more users for the associated community.",
 			"scope": "write",
 			"folder": "User Authentication",
 			"params": [],
@@ -434,7 +434,7 @@
 			"method": "DELETE",
 			"path": "/api/v1/admin/community/invites",
 			"summary": "Revoke Invites",
-			"description": "",
+			"description": "Revoke email invites: inviteId is one id or a comma-separated list.",
 			"scope": "write",
 			"folder": "Invites",
 			"params": [
@@ -453,7 +453,7 @@
 			"method": "GET",
 			"path": "/api/v1/admin/community/invites",
 			"summary": "Invites List",
-			"description": "",
+			"description": "List the community's email invites, newest first: statusFilter pending (default), accepted or rejected; paged by start/count.",
 			"scope": "read",
 			"folder": "Invites",
 			"params": [
@@ -463,7 +463,7 @@
 					"required": false,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: start must be a whole number of at least 0."
+						"description": "Start must be a whole number of at least 0."
 					}
 				},
 				{
@@ -472,7 +472,7 @@
 					"required": false,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: count must be a number."
+						"description": "Count must be a number."
 					}
 				},
 				{
@@ -495,7 +495,7 @@
 			"method": "DELETE",
 			"path": "/api/v1/admin/community/nomination",
 			"summary": "Decline Nominations",
-			"description": "",
+			"description": "Decline Nominations",
 			"scope": "write",
 			"folder": "Nominations",
 			"params": [
@@ -505,7 +505,7 @@
 					"required": true,
 					"schema": {
 						"type": "boolean",
-						"description": "Validation: all must be true or false."
+						"description": "All must be true or false."
 					}
 				},
 				{
@@ -523,7 +523,7 @@
 			"method": "GET",
 			"path": "/api/v1/admin/community/nomination",
 			"summary": "Nominations List",
-			"description": "",
+			"description": "Nominations List",
 			"scope": "read",
 			"folder": "Nominations",
 			"params": [
@@ -533,7 +533,7 @@
 					"required": false,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: start must be a whole number of at least 0."
+						"description": "Start must be a whole number of at least 0."
 					}
 				},
 				{
@@ -542,7 +542,7 @@
 					"required": false,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: count must be a number."
+						"description": "Count must be a number."
 					}
 				},
 				{
@@ -551,7 +551,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "filters."
+						"description": "Filters."
 					}
 				},
 				{
@@ -560,7 +560,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "Validation: name must be a string."
+						"description": "Name must be a string."
 					}
 				},
 				{
@@ -569,7 +569,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "Validation: title must be a string."
+						"description": "Title must be a string."
 					}
 				},
 				{
@@ -578,7 +578,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "Validation: email must be a valid email."
+						"description": "Email must be a valid email."
 					}
 				},
 				{
@@ -587,7 +587,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "Validation: location must be a string."
+						"description": "Location must be a string."
 					}
 				},
 				{
@@ -596,7 +596,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "Validation: education must be a string."
+						"description": "Education must be a string."
 					}
 				},
 				{
@@ -605,7 +605,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "Validation: organization must be a string."
+						"description": "Organization must be a string."
 					}
 				},
 				{
@@ -650,7 +650,7 @@
 			"method": "PUT",
 			"path": "/api/v1/admin/community/nomination",
 			"summary": "Accept Nominations",
-			"description": "",
+			"description": "Accept Nominations",
 			"scope": "write",
 			"folder": "Nominations",
 			"params": [],
@@ -658,14 +658,14 @@
 				"properties": {
 					"all": {
 						"type": "boolean",
-						"description": "Validation: all must be true or false."
+						"description": "All must be true or false."
 					},
 					"commonTagId": {
 						"type": "string"
 					},
 					"note": {
 						"type": "string",
-						"description": "Validation: note must be a string."
+						"description": "Note must be a string."
 					},
 					"users": {
 						"type": "array",
@@ -694,7 +694,7 @@
 					"required": true,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: start must be a whole number of at least 0."
+						"description": "Start must be a whole number of at least 0."
 					}
 				},
 				{
@@ -703,7 +703,7 @@
 					"required": true,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: count must be a number."
+						"description": "Count must be a number."
 					}
 				},
 				{
@@ -732,7 +732,7 @@
 					"required": true,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: start must be a whole number of at least 0."
+						"description": "Start must be a whole number of at least 0."
 					}
 				},
 				{
@@ -741,7 +741,7 @@
 					"required": true,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: count must be a number."
+						"description": "Count must be a number."
 					}
 				},
 				{
@@ -754,7 +754,7 @@
 							4,
 							35
 						],
-						"description": "Validation: type must be 4 (pending) or 35 (declined)."
+						"description": "Type must be 4 (pending) or 35 (declined)."
 					}
 				},
 				{
@@ -773,7 +773,7 @@
 			"method": "GET",
 			"path": "/api/v1/admin/community/profanity/reportedby",
 			"summary": "Reporters List",
-			"description": "",
+			"description": "List who reported a post (postId) across the community and its spaces, and why, newest first, paged by start and count.",
 			"scope": "admin",
 			"folder": "Moderation",
 			"params": [
@@ -783,7 +783,7 @@
 					"required": true,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: start must be a whole number of at least 0."
+						"description": "Start must be a whole number of at least 0."
 					}
 				},
 				{
@@ -792,7 +792,7 @@
 					"required": true,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: count must be a number."
+						"description": "Count must be a number."
 					}
 				},
 				{
@@ -819,7 +819,7 @@
 			"method": "GET",
 			"path": "/api/v1/admin/community/profile-fields",
 			"summary": "Profile Fields",
-			"description": "",
+			"description": "Profile Fields",
 			"scope": "read",
 			"folder": "Directory",
 			"params": [
@@ -847,7 +847,7 @@
 			"method": "DELETE",
 			"path": "/api/v1/admin/community/requests",
 			"summary": "Decline Requests",
-			"description": "",
+			"description": "Decline Requests",
 			"scope": "admin",
 			"folder": "Join Requests",
 			"params": [
@@ -857,7 +857,7 @@
 					"required": true,
 					"schema": {
 						"type": "boolean",
-						"description": "Validation: all must be true or false."
+						"description": "All must be true or false."
 					}
 				},
 				{
@@ -875,7 +875,7 @@
 			"method": "GET",
 			"path": "/api/v1/admin/community/requests",
 			"summary": "Join Requests List",
-			"description": "",
+			"description": "Join Requests List",
 			"scope": "read",
 			"folder": "Join Requests",
 			"params": [
@@ -885,7 +885,7 @@
 					"required": false,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: start must be a whole number of at least 0."
+						"description": "Start must be a whole number of at least 0."
 					}
 				},
 				{
@@ -894,7 +894,7 @@
 					"required": false,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: count must be a number."
+						"description": "Count must be a number."
 					}
 				},
 				{
@@ -917,7 +917,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "name, email."
+						"description": "Name, email."
 					}
 				},
 				{
@@ -926,7 +926,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "Validation: name must be a string."
+						"description": "Name must be a string."
 					}
 				},
 				{
@@ -935,7 +935,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "Validation: title must be a string."
+						"description": "Title must be a string."
 					}
 				},
 				{
@@ -944,7 +944,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "Validation: location must be a string."
+						"description": "Location must be a string."
 					}
 				},
 				{
@@ -953,7 +953,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "comma separated ids."
+						"description": "Comma separated ids."
 					}
 				},
 				{
@@ -962,7 +962,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "Validation: education must be a string."
+						"description": "Education must be a string."
 					}
 				},
 				{
@@ -971,7 +971,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "Validation: email must be a valid email."
+						"description": "Email must be a valid email."
 					}
 				},
 				{
@@ -980,7 +980,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "Validation: organisation must be a string."
+						"description": "Organisation must be a string."
 					}
 				},
 				{
@@ -1003,7 +1003,7 @@
 			"method": "POST",
 			"path": "/api/v1/admin/community/requests",
 			"summary": "Approve Requests",
-			"description": "",
+			"description": "Approve Requests",
 			"scope": "admin",
 			"folder": "Join Requests",
 			"params": [],
@@ -1011,14 +1011,14 @@
 				"properties": {
 					"all": {
 						"type": "boolean",
-						"description": "Validation: all must be true or false."
+						"description": "All must be true or false."
 					},
 					"commonTagId": {
 						"type": "string"
 					},
 					"note": {
 						"type": "string",
-						"description": "Validation: note must be a string."
+						"description": "Note must be a string."
 					},
 					"requests": {
 						"type": "array",
@@ -1068,7 +1068,7 @@
 			"method": "PUT",
 			"path": "/api/v1/admin/community/spaces/one",
 			"summary": "Update Settings",
-			"description": "",
+			"description": "Update the community's settings, or a space's when childCommunityId (or the spaceid header) names one.",
 			"scope": "admin",
 			"folder": "Settings",
 			"params": [
@@ -1086,7 +1086,7 @@
 				"properties": {
 					"name": {
 						"type": "string",
-						"description": "Validation: name must be a non-empty string."
+						"description": "Name must be a non-empty string."
 					},
 					"featureImageId": {
 						"type": "string"
@@ -1125,11 +1125,11 @@
 						"items": {
 							"type": "string"
 						},
-						"description": "Validation: industries must be an array of valid values."
+						"description": "Industries must be an array of valid values."
 					},
 					"size": {
 						"type": "number",
-						"description": "Validation: size must be a number."
+						"description": "Size must be a number."
 					},
 					"directorySort": {
 						"type": "number"
@@ -1198,11 +1198,11 @@
 					},
 					"address": {
 						"type": "string",
-						"description": "Validation: address must be a string."
+						"description": "Address must be a string."
 					},
 					"about": {
 						"type": "string",
-						"description": "Validation: about is invalid."
+						"description": "About is invalid."
 					},
 					"visiblity": {
 						"type": "integer",
@@ -1212,7 +1212,7 @@
 							2,
 							3
 						],
-						"description": "Validation: visiblity must be 0 (public), 1 (private), 2 (hidden) or 3 (same as community, spaces only)."
+						"description": "Visiblity must be 0 (public), 1 (private), 2 (hidden) or 3 (same as community, spaces only)."
 					},
 					"sidebarVisibility": {
 						"type": "number"
@@ -1228,7 +1228,7 @@
 					},
 					"guidelines": {
 						"type": "string",
-						"description": "Validation: guidelines must be a string."
+						"description": "Guidelines must be a string."
 					},
 					"guidelineRichText": {
 						"type": "string"
@@ -1249,7 +1249,7 @@
 							1,
 							2
 						],
-						"description": "Validation: discoverablity must be 0 (open), 1 (private) or 2 (hidden)."
+						"description": "Discoverablity must be 0 (open), 1 (private) or 2 (hidden)."
 					},
 					"autoJoin": {
 						"type": "integer",
@@ -1354,7 +1354,7 @@
 			"method": "DELETE",
 			"path": "/api/v1/admin/community/spaces",
 			"summary": "Delete Space",
-			"description": "",
+			"description": "Delete Space",
 			"scope": "admin",
 			"folder": "Spaces",
 			"params": [
@@ -1383,7 +1383,7 @@
 			"method": "GET",
 			"path": "/api/v1/admin/community/spaces",
 			"summary": "All Spaces",
-			"description": "List the community's spaces (layer 1), newest first, with admin counts.",
+			"description": "All Spaces",
 			"scope": "read",
 			"folder": "Spaces",
 			"params": [
@@ -1393,7 +1393,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "Validation: filter must be a non-empty string."
+						"description": "Filter must be a non-empty string."
 					}
 				},
 				{
@@ -1402,7 +1402,7 @@
 					"required": false,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: start must be a whole number of at least 0."
+						"description": "Start must be a whole number of at least 0."
 					}
 				},
 				{
@@ -1411,7 +1411,7 @@
 					"required": false,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: count must be a number."
+						"description": "Count must be a number."
 					}
 				},
 				{
@@ -1446,7 +1446,7 @@
 			"method": "POST",
 			"path": "/api/v1/admin/community/spaces",
 			"summary": "Create Space",
-			"description": "",
+			"description": "Create Space",
 			"scope": "admin",
 			"folder": "Spaces",
 			"params": [],
@@ -1454,7 +1454,7 @@
 				"properties": {
 					"name": {
 						"type": "string",
-						"description": "Validation: name is required and must be at most 100 characters."
+						"description": "Name is required and must be at most 100 characters."
 					},
 					"parentCommunityId": {
 						"type": "string"
@@ -1465,7 +1465,7 @@
 							1,
 							2
 						],
-						"description": "Validation: layer is required: 1 (space) or 2 (channel)."
+						"description": "Layer is required: 1 (space) or 2 (channel)."
 					},
 					"adminUserId": {
 						"type": "string"
@@ -1478,7 +1478,7 @@
 					},
 					"size": {
 						"type": "number",
-						"description": "Validation: size must be a number."
+						"description": "Size must be a number."
 					},
 					"websiteLink": {
 						"type": "string"
@@ -1503,15 +1503,15 @@
 							2,
 							3
 						],
-						"description": "Validation: visiblity must be 0 (public), 1 (private), 2 (hidden) or 3 (same as community)."
+						"description": "Visiblity must be 0 (public), 1 (private), 2 (hidden) or 3 (same as community)."
 					},
 					"address": {
 						"type": "string",
-						"description": "Validation: address must be a non-empty string."
+						"description": "Address must be a non-empty string."
 					},
 					"about": {
 						"type": "string",
-						"description": "Validation: about is required."
+						"description": "About is required."
 					}
 				},
 				"required": [
@@ -1539,7 +1539,7 @@
 			"method": "PUT",
 			"path": "/api/v1/admin/community/users/remove",
 			"summary": "Remove Members",
-			"description": "",
+			"description": "Remove Members",
 			"scope": "admin",
 			"folder": "Directory",
 			"params": [
@@ -1563,7 +1563,7 @@
 					},
 					"all": {
 						"type": "boolean",
-						"description": "Validation: all must be true or false."
+						"description": "All must be true or false."
 					}
 				},
 				"required": [
@@ -1576,7 +1576,7 @@
 			"method": "PUT",
 			"path": "/api/v1/admin/community/users/roles",
 			"summary": "Change Roles",
-			"description": "",
+			"description": "Change Roles",
 			"scope": "admin",
 			"folder": "Directory",
 			"params": [
@@ -1606,7 +1606,7 @@
 					},
 					"all": {
 						"type": "boolean",
-						"description": "Validation: all must be true or false."
+						"description": "All must be true or false."
 					}
 				},
 				"required": [
@@ -1620,7 +1620,7 @@
 			"method": "GET",
 			"path": "/api/v1/admin/community/users",
 			"summary": "Users List",
-			"description": "List the community's members (the directory).",
+			"description": "This API retrieves a paginated list of users in a given community.",
 			"scope": "read",
 			"folder": "Directory",
 			"params": [
@@ -1630,7 +1630,7 @@
 					"required": true,
 					"schema": {
 						"type": "string",
-						"description": "pagination start"
+						"description": "Pagination start"
 					}
 				},
 				{
@@ -1639,7 +1639,7 @@
 					"required": true,
 					"schema": {
 						"type": "string",
-						"description": "pagination count for single search"
+						"description": "Pagination count for single search"
 					}
 				},
 				{
@@ -1657,7 +1657,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "any keyword in name , email, about"
+						"description": "Any keyword in name , email, about"
 					}
 				},
 				{
@@ -1666,7 +1666,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "search by name"
+						"description": "Search by name"
 					}
 				},
 				{
@@ -1675,7 +1675,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "title in user profile"
+						"description": "Title in user profile"
 					}
 				},
 				{
@@ -1684,7 +1684,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "company name"
+						"description": "Company name"
 					}
 				},
 				{
@@ -1693,7 +1693,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "primary school name"
+						"description": "Primary school name"
 					}
 				},
 				{
@@ -1702,7 +1702,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "location name"
+						"description": "Location name"
 					}
 				},
 				{
@@ -1711,7 +1711,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "longitude"
+						"description": "Longitude"
 					}
 				},
 				{
@@ -1720,7 +1720,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "latitude"
+						"description": "Latitude"
 					}
 				},
 				{
@@ -1729,7 +1729,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "industry Id"
+						"description": "Industry Id"
 					}
 				},
 				{
@@ -1738,7 +1738,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "expertise Id"
+						"description": "Expertise Id"
 					}
 				},
 				{
@@ -1747,7 +1747,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "search by employment type : Full-time, Part-time, Self-employed, Freelance, Internship"
+						"description": "Search by employment type : Full-time, Part-time, Self-employed, Freelance, Internship"
 					}
 				},
 				{
@@ -1756,7 +1756,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "experience added"
+						"description": "Experience added"
 					}
 				},
 				{
@@ -1765,7 +1765,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "title of experience"
+						"description": "Title of experience"
 					}
 				},
 				{
@@ -1774,7 +1774,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "experience location"
+						"description": "Experience location"
 					}
 				},
 				{
@@ -1783,7 +1783,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "experience description"
+						"description": "Experience description"
 					}
 				},
 				{
@@ -1792,7 +1792,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "experience start date : timestamp"
+						"description": "Experience start date : timestamp"
 					}
 				},
 				{
@@ -1801,7 +1801,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "true if currenlty working , by default false"
+						"description": "True if currenlty working , by default false"
 					}
 				},
 				{
@@ -1810,7 +1810,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "education school name"
+						"description": "Education school name"
 					}
 				},
 				{
@@ -1819,7 +1819,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "education qualification"
+						"description": "Education qualification"
 					}
 				},
 				{
@@ -1828,7 +1828,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "field of study"
+						"description": "Field of study"
 					}
 				},
 				{
@@ -1837,7 +1837,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "education description"
+						"description": "Education description"
 					}
 				},
 				{
@@ -1846,7 +1846,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "if currently studying else false by default"
+						"description": "If currently studying else false by default"
 					}
 				}
 			],
@@ -1882,7 +1882,7 @@
 							"unblock",
 							"reinvite"
 						],
-						"description": "Validation: action must be block, unblock or reinvite."
+						"description": "Action must be block, unblock or reinvite."
 					}
 				},
 				"required": [
@@ -1895,7 +1895,7 @@
 			"method": "GET",
 			"path": "/api/v1/admin/community/website/pages",
 			"summary": "Website Pages",
-			"description": "",
+			"description": "Website Pages",
 			"scope": "read",
 			"folder": "Settings",
 			"params": [
@@ -1905,7 +1905,7 @@
 					"required": false,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: start must be 0 or more."
+						"description": "Start must be 0 or more."
 					}
 				},
 				{
@@ -1914,7 +1914,7 @@
 					"required": false,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: count must be 1 or more."
+						"description": "Count must be 1 or more."
 					}
 				},
 				{
@@ -1933,7 +1933,7 @@
 			"method": "GET",
 			"path": "/api/v1/community/features",
 			"summary": "Enabled Features",
-			"description": "",
+			"description": "Enabled Features",
 			"scope": "read",
 			"folder": "Features",
 			"params": [
@@ -1963,7 +1963,7 @@
 					"required": true,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: start is required and must be a whole number of at least 0."
+						"description": "Start is required and must be a whole number of at least 0."
 					}
 				},
 				{
@@ -1972,7 +1972,7 @@
 					"required": true,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: count is required and must be a number."
+						"description": "Count is required and must be a number."
 					}
 				}
 			],
@@ -1992,7 +1992,7 @@
 			"method": "PUT",
 			"path": "/api/v1/community/invitation",
 			"summary": "Edit Invite Link",
-			"description": "",
+			"description": "Edit Invite Link",
 			"scope": "write",
 			"folder": "Invites",
 			"params": [],
@@ -2006,7 +2006,7 @@
 					},
 					"limit": {
 						"type": "integer",
-						"description": "Validation: limit must be -1 (no limit) or a whole number from 1 to 100000."
+						"description": "Limit must be -1 (no limit) or a whole number from 1 to 100000."
 					},
 					"inviteRole": {
 						"type": "string"
@@ -2023,7 +2023,7 @@
 							35,
 							36
 						],
-						"description": "Validation: status must be 35 (active) or 36 (deactivated)."
+						"description": "Status must be 35 (active) or 36 (deactivated)."
 					}
 				},
 				"required": [
@@ -2035,7 +2035,7 @@
 			"method": "GET",
 			"path": "/api/v1/community/one/brief",
 			"summary": "Community Details",
-			"description": "",
+			"description": "Community Details",
 			"scope": "read",
 			"folder": "Community",
 			"params": [],
@@ -2045,7 +2045,7 @@
 			"method": "GET",
 			"path": "/api/v1/community/one",
 			"summary": "Community Profile",
-			"description": "",
+			"description": "Community Profile",
 			"scope": "read",
 			"folder": "Community",
 			"params": [
@@ -2065,7 +2065,7 @@
 			"method": "GET",
 			"path": "/api/v1/global/analytics/member-activity",
 			"summary": "Member Activity",
-			"description": "",
+			"description": "Member Activity",
 			"scope": "read",
 			"folder": "Analytics",
 			"params": [
@@ -2149,7 +2149,7 @@
 			"method": "GET",
 			"path": "/api/v1/global/newsletter/admin-list",
 			"summary": "Newsletter Metrics",
-			"description": "",
+			"description": "Newsletter Metrics",
 			"scope": "read",
 			"folder": "Newsletter",
 			"params": [
@@ -2159,7 +2159,7 @@
 					"required": true,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: Please provide a valid start index for pagination."
+						"description": "Please provide a valid start index for pagination."
 					}
 				},
 				{
@@ -2168,7 +2168,7 @@
 					"required": true,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: Please specify the number of items to display per page."
+						"description": "Please specify the number of items to display per page."
 					}
 				},
 				{
@@ -2177,7 +2177,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "Validation: search must be at most 200 characters."
+						"description": "Search must be at most 200 characters."
 					}
 				},
 				{
@@ -2220,7 +2220,7 @@
 			"method": "GET",
 			"path": "/api/v1/global/newsletter/analytics",
 			"summary": "Email Analytics",
-			"description": "",
+			"description": "Email Analytics",
 			"scope": "read",
 			"folder": "Newsletter",
 			"params": [
@@ -2291,8 +2291,7 @@
 					"name": "search",
 					"required": false,
 					"schema": {
-						"type": "string",
-						"description": "Free text over the batch subject."
+						"type": "string"
 					}
 				},
 				{
@@ -2333,7 +2332,7 @@
 			"method": "GET",
 			"path": "/api/v1/global/newsletter/one-analytics",
 			"summary": "Newsletter Stats",
-			"description": "",
+			"description": "Newsletter Stats",
 			"scope": "read",
 			"folder": "Newsletter",
 			"params": [
@@ -2361,7 +2360,7 @@
 			"method": "GET",
 			"path": "/api/v1/global/newsletter/recipients",
 			"summary": "Recipients List",
-			"description": "",
+			"description": "Recipients List",
 			"scope": "read",
 			"folder": "Newsletter",
 			"params": [
@@ -2443,7 +2442,7 @@
 			"method": "PUT",
 			"path": "/api/v1/global/newsletter/subscriber/assignList",
 			"summary": "Assign Lists",
-			"description": "",
+			"description": "Assign Lists",
 			"scope": "write",
 			"folder": "Lists",
 			"params": [
@@ -2482,7 +2481,7 @@
 			"method": "POST",
 			"path": "/api/v1/global/newsletter/subscriber/bulk-upload-subscriber",
 			"summary": "Import Subscribers",
-			"description": "",
+			"description": "Import Subscribers",
 			"scope": "write",
 			"folder": "Newsletter",
 			"params": [
@@ -2514,7 +2513,7 @@
 			"method": "GET",
 			"path": "/api/v1/global/newsletter/subscriber/bulk-upload-template",
 			"summary": "Import Template",
-			"description": "",
+			"description": "Import Template",
 			"scope": "read",
 			"folder": "Newsletter",
 			"params": [
@@ -2534,7 +2533,7 @@
 			"method": "GET",
 			"path": "/api/v1/global/newsletter/subscriber",
 			"summary": "Get newsletter subscribers",
-			"description": "List the community's subscribers with their lists and, when the address belongs to a member, the member.",
+			"description": "Returns a paginated list of newsletter subscribers for the associated community .",
 			"scope": "read",
 			"folder": "Newsletter",
 			"params": [
@@ -2606,7 +2605,7 @@
 			"method": "DELETE",
 			"path": "/api/v1/global/newsletter/subscriberList",
 			"summary": "Delete Lists",
-			"description": "",
+			"description": "Delete Lists",
 			"scope": "admin",
 			"folder": "Lists",
 			"params": [
@@ -2637,7 +2636,7 @@
 			"method": "GET",
 			"path": "/api/v1/global/newsletter/subscriberList",
 			"summary": "Get newsletter subscriber lists",
-			"description": "List the community's accepted subscriber lists, newest first, each with its number of accepted subscribers.",
+			"description": "Returns all accepted newsletter subscriber lists for the associated community.",
 			"scope": "read",
 			"folder": "Lists",
 			"params": [],
@@ -2668,7 +2667,7 @@
 						"items": {
 							"type": "string"
 						},
-						"description": "Validation: names must be a non-empty list of list names."
+						"description": "Names must be a non-empty list of list names."
 					}
 				},
 				"required": [
@@ -2680,7 +2679,7 @@
 			"method": "PUT",
 			"path": "/api/v1/global/newsletter/subscriberList",
 			"summary": "Rename List",
-			"description": "",
+			"description": "Rename a subscriber list (subscriberListId, name of 1 to 100 characters).",
 			"scope": "write",
 			"folder": "Lists",
 			"params": [
@@ -2701,7 +2700,7 @@
 					},
 					"name": {
 						"type": "string",
-						"description": "Validation: name must be a non-empty string."
+						"description": "Name must be a non-empty string."
 					}
 				},
 				"required": [
@@ -2714,7 +2713,7 @@
 			"method": "POST",
 			"path": "/api/v1/global/newsletter/subscriber",
 			"summary": "Add newsletter subscribers",
-			"description": "",
+			"description": "Adds one or more newsletter subscribers (by email) to the your community .",
 			"scope": "write",
 			"folder": "Newsletter",
 			"params": [],
@@ -2743,7 +2742,7 @@
 			"method": "PUT",
 			"path": "/api/v1/global/newsletter/subscriber",
 			"summary": "Update Subscribers",
-			"description": "",
+			"description": "Update Subscribers",
 			"scope": "write",
 			"folder": "Newsletter",
 			"params": [
@@ -2766,14 +2765,14 @@
 							30,
 							60
 						],
-						"description": "Validation: status must be 1 (accepted), 30 (deleted) or 60 (unsubscribe)."
+						"description": "Status must be 1 (accepted), 30 (deleted) or 60 (unsubscribe)."
 					},
 					"subscribers": {
 						"type": "array",
 						"items": {
 							"type": "string"
 						},
-						"description": "Validation: subscribers must be a list of subscriber ids."
+						"description": "Subscribers must be a list of subscriber ids."
 					}
 				},
 				"required": [
@@ -2786,7 +2785,7 @@
 			"method": "GET",
 			"path": "/api/v1/global/newsletter",
 			"summary": "Newsletters List",
-			"description": "",
+			"description": "List newsletters (start, count, optional sendStatus draft or sent, builderType simple or custom, keyword) or read one in full with newsletterId (its content items included).",
 			"scope": "read",
 			"folder": "Newsletter",
 			"params": [
@@ -2796,7 +2795,7 @@
 					"required": true,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: Please provide a valid start index for pagination."
+						"description": "Please provide a valid start index for pagination."
 					}
 				},
 				{
@@ -2805,7 +2804,7 @@
 					"required": true,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: Please specify the number of items to display per page."
+						"description": "Please specify the number of items to display per page."
 					}
 				},
 				{
@@ -2866,7 +2865,7 @@
 			"method": "POST",
 			"path": "/api/v1/global/newsletter",
 			"summary": "Create and Send Newsletter",
-			"description": "Create and send a simple newsletter (picked content).",
+			"description": "Create a simple newsletter and send it.",
 			"scope": "admin",
 			"folder": "Newsletter",
 			"params": [
@@ -2884,11 +2883,11 @@
 				"properties": {
 					"title": {
 						"type": "string",
-						"description": "Validation: title must be a non-empty string."
+						"description": "Title must be a non-empty string."
 					},
 					"description": {
 						"type": "string",
-						"description": "Validation: description must not be empty."
+						"description": "Description must not be empty."
 					},
 					"bannerImage": {
 						"type": "string"
@@ -2903,8 +2902,7 @@
 						"type": "array",
 						"items": {
 							"type": "string"
-						},
-						"description": "Ids of communities whose combined (compiled) pinned page must not gather this item."
+						}
 					},
 					"builderType": {
 						"type": "string",
@@ -2921,7 +2919,7 @@
 					},
 					"subject": {
 						"type": "string",
-						"description": "Validation: subject must be a string."
+						"description": "Subject must be a string."
 					},
 					"networkedAudience": {
 						"type": "object"
@@ -2938,7 +2936,7 @@
 					},
 					"hideFromDiscover": {
 						"type": "boolean",
-						"description": "true keeps the newsletter out of Discover."
+						"description": "True keeps the newsletter out of Discover."
 					}
 				},
 				"required": [
@@ -2955,7 +2953,7 @@
 			"method": "PUT",
 			"path": "/api/v1/global/newsletter",
 			"summary": "Edit Newsletter",
-			"description": "",
+			"description": "Edit a simple newsletter: only the fields sent change (title, description, bannerImage, sharedCommunities, overrideCompilationFor, subject).",
 			"scope": "write",
 			"folder": "Newsletter",
 			"params": [
@@ -2976,11 +2974,11 @@
 					},
 					"title": {
 						"type": "string",
-						"description": "Validation: title must be a non-empty string."
+						"description": "Title must be a non-empty string."
 					},
 					"description": {
 						"type": "string",
-						"description": "Validation: description must not be empty."
+						"description": "Description must not be empty."
 					},
 					"bannerImage": {
 						"type": "string"
@@ -2995,12 +2993,11 @@
 						"type": "array",
 						"items": {
 							"type": "string"
-						},
-						"description": "Ids of communities whose combined (compiled) pinned page must not gather this item."
+						}
 					},
 					"subject": {
 						"type": "string",
-						"description": "Validation: subject must be a string."
+						"description": "Subject must be a string."
 					}
 				},
 				"required": [
@@ -3031,7 +3028,7 @@
 					"required": false,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: start must be a whole number of at least 0."
+						"description": "Start must be a whole number of at least 0."
 					}
 				},
 				{
@@ -3040,7 +3037,7 @@
 					"required": false,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: count must be a whole number of at least 1 (a page holds 20 offers)."
+						"description": "Count must be a whole number of at least 1 (a page holds 20 offers)."
 					}
 				}
 			],
@@ -3050,7 +3047,7 @@
 			"method": "GET",
 			"path": "/api/v1/global/offers/{offerId}",
 			"summary": "Offer Details",
-			"description": "",
+			"description": "Offer Details",
 			"scope": "read",
 			"folder": "Offers",
 			"params": [
@@ -3078,7 +3075,7 @@
 			"method": "PUT",
 			"path": "/api/v1/global/offers/{offerId}",
 			"summary": "Edit Offer",
-			"description": "",
+			"description": "Edit Offer",
 			"scope": "admin",
 			"folder": "Offers",
 			"params": [
@@ -3105,11 +3102,11 @@
 				"properties": {
 					"name": {
 						"type": "string",
-						"description": "Validation: name must not be blank."
+						"description": "Name must not be blank."
 					},
 					"description": {
 						"type": "string",
-						"description": "Validation: description must be text."
+						"description": "Description must be text."
 					},
 					"productDetails": {
 						"type": "string"
@@ -3122,7 +3119,7 @@
 					},
 					"price": {
 						"type": "number",
-						"description": "Validation: price must be an amount of at least 0 in major units (e.g."
+						"description": "Price must be an amount of at least 0 in major units (e.g."
 					},
 					"seatsType": {
 						"type": "string",
@@ -3222,7 +3219,7 @@
 			"method": "GET",
 			"path": "/api/v1/global/offers",
 			"summary": "Offers List",
-			"description": "",
+			"description": "Offers List",
 			"scope": "read",
 			"folder": "Offers",
 			"params": [
@@ -3232,7 +3229,7 @@
 					"required": false,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: start must be a whole number of at least 0."
+						"description": "Start must be a whole number of at least 0."
 					}
 				},
 				{
@@ -3241,7 +3238,7 @@
 					"required": false,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: count must be a whole number of at least 1 (a page holds 20 offers)."
+						"description": "Count must be a whole number of at least 1 (a page holds 20 offers)."
 					}
 				},
 				{
@@ -3303,7 +3300,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "name / description contains (case-insensitive)."
+						"description": "Name / description contains (case-insensitive)."
 					}
 				},
 				{
@@ -3328,7 +3325,7 @@
 					"required": false,
 					"schema": {
 						"type": "boolean",
-						"description": "admin-only: show archived/deleted offers instead."
+						"description": "Admin-only: show archived/deleted offers instead."
 					}
 				},
 				{
@@ -3347,7 +3344,7 @@
 			"method": "POST",
 			"path": "/api/v1/global/offers",
 			"summary": "Create Offer",
-			"description": "",
+			"description": "Create Offer",
 			"scope": "admin",
 			"folder": "Offers",
 			"params": [
@@ -3364,8 +3361,7 @@
 			"body": {
 				"properties": {
 					"excludeFromCompilation": {
-						"type": "boolean",
-						"description": "Keep this item off its parent community's combined (compiled) pinned page."
+						"type": "boolean"
 					},
 					"contentType": {
 						"type": "string",
@@ -3385,7 +3381,7 @@
 					},
 					"name": {
 						"type": "string",
-						"description": "Validation: name is required and must not be blank."
+						"description": "Name is required and must not be blank."
 					},
 					"productPageSlug": {
 						"type": "string"
@@ -3402,7 +3398,7 @@
 					},
 					"description": {
 						"type": "string",
-						"description": "Validation: description must be text."
+						"description": "Description must be text."
 					},
 					"productDetails": {
 						"type": "string"
@@ -3415,7 +3411,7 @@
 					},
 					"price": {
 						"type": "number",
-						"description": "Validation: price must be an amount of at least 0 in major units (e.g."
+						"description": "Price must be an amount of at least 0 in major units (e.g."
 					},
 					"seatsType": {
 						"type": "string",
@@ -3500,7 +3496,7 @@
 					"required": true,
 					"schema": {
 						"type": "string",
-						"description": "Validation: id must be an id."
+						"description": "Id must be an id."
 					}
 				},
 				{
@@ -3518,7 +3514,7 @@
 			"method": "GET",
 			"path": "/api/v1/global/tags/community",
 			"summary": "Roles List",
-			"description": "",
+			"description": "Roles List",
 			"scope": "read",
 			"folder": "Directory",
 			"params": [],
@@ -3528,7 +3524,7 @@
 			"method": "DELETE",
 			"path": "/api/v1/moderator/post/decline",
 			"summary": "Reject Pending Item",
-			"description": "",
+			"description": "Reject an item waiting for approval (postId, or serviceId, jobId, eventId, fundRaisingId with the matching reportType 0 to 4, as query parameters): its status becomes Declined and its author is notified.",
 			"scope": "admin",
 			"folder": "Moderation",
 			"params": [
@@ -3594,7 +3590,7 @@
 			"method": "DELETE",
 			"path": "/api/v1/moderator/post",
 			"summary": "Remove Reported Item",
-			"description": "",
+			"description": "Remove a reported item (postId, or serviceId, jobId, eventId, fundRaisingId with the matching reportType 0 to 4, as query parameters) from the communities that reported it: the moderator's \"remove\" when a report is upheld.",
 			"scope": "admin",
 			"folder": "Moderation",
 			"params": [
@@ -3660,7 +3656,7 @@
 			"method": "POST",
 			"path": "/api/v1/moderator/post",
 			"summary": "Keep Reported Item",
-			"description": "",
+			"description": "Approve an item waiting for approval, or keep a reported item (postId, or serviceId, jobId, eventId, fundRaisingId with the matching reportType 0 to 4, in the body): its status becomes Accepted, the reports against it in the community are dismissed (status Declined) and its author is notified.",
 			"scope": "admin",
 			"folder": "Moderation",
 			"params": [],
@@ -3701,7 +3697,7 @@
 			"method": "DELETE",
 			"path": "/api/v1/oppurtunity/fundraising",
 			"summary": "Delete Fundraiser",
-			"description": "",
+			"description": "Delete Fundraiser",
 			"scope": "write",
 			"folder": "Fundraising Initiatives",
 			"params": [
@@ -3729,7 +3725,7 @@
 			"method": "GET",
 			"path": "/api/v1/oppurtunity/fundraising",
 			"summary": "Fundraising Initiatives List",
-			"description": "",
+			"description": "Fetches a list of fundraising opportunities based on pagination parameters.",
 			"scope": "read",
 			"folder": "Fundraising Initiatives",
 			"params": [
@@ -3782,8 +3778,7 @@
 			"body": {
 				"properties": {
 					"excludeFromCompilation": {
-						"type": "boolean",
-						"description": "Keep this item off its parent community's combined (compiled) pinned page."
+						"type": "boolean"
 					},
 					"fundraisingType": {
 						"type": "string"
@@ -3817,11 +3812,11 @@
 					},
 					"email": {
 						"type": "string",
-						"description": "Validation: email must be an email address."
+						"description": "Email must be an email address."
 					},
 					"mobile": {
 						"type": "string",
-						"description": "Validation: mobile must be a phone number."
+						"description": "Mobile must be a phone number."
 					},
 					"theAsk": {
 						"type": "string"
@@ -3834,7 +3829,7 @@
 						"items": {
 							"type": "string"
 						},
-						"description": "Validation: media must be an array of file ids."
+						"description": "Media must be an array of file ids."
 					},
 					"hideFromDiscover": {
 						"type": "boolean"
@@ -3863,7 +3858,7 @@
 			"method": "PUT",
 			"path": "/api/v1/oppurtunity/fundraising",
 			"summary": "Edit Fundraiser",
-			"description": "",
+			"description": "Edit Fundraiser",
 			"scope": "write",
 			"folder": "Fundraising Initiatives",
 			"params": [
@@ -3914,11 +3909,11 @@
 					},
 					"email": {
 						"type": "string",
-						"description": "Validation: email must be an email address."
+						"description": "Email must be an email address."
 					},
 					"mobile": {
 						"type": "string",
-						"description": "Validation: mobile must be a phone number."
+						"description": "Mobile must be a phone number."
 					},
 					"theAsk": {
 						"type": "string"
@@ -3931,7 +3926,7 @@
 						"items": {
 							"type": "string"
 						},
-						"description": "Validation: media must be an array of file ids."
+						"description": "Media must be an array of file ids."
 					},
 					"hideFromDiscover": {
 						"type": "boolean"
@@ -3955,7 +3950,7 @@
 			"method": "GET",
 			"path": "/api/v1/oppurtunity/jobs/applicants",
 			"summary": "Job Applicants",
-			"description": "",
+			"description": "The applicants of one job (jobId), newest first, paged by start and count (at most 100 under a key), filter narrows by name.",
 			"scope": "read",
 			"folder": "Career Opportunities",
 			"params": [
@@ -3973,7 +3968,7 @@
 					"required": false,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: start must be a whole number of at least 0."
+						"description": "Start must be a whole number of at least 0."
 					}
 				},
 				{
@@ -3982,7 +3977,7 @@
 					"required": false,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: count must be a whole number of at least 0."
+						"description": "Count must be a whole number of at least 0."
 					}
 				},
 				{
@@ -3991,7 +3986,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "Validation: filter must be text of at most 200 characters."
+						"description": "Filter must be text of at most 200 characters."
 					}
 				},
 				{
@@ -4010,7 +4005,7 @@
 			"method": "DELETE",
 			"path": "/api/v1/oppurtunity/jobs",
 			"summary": "Delete Job",
-			"description": "",
+			"description": "Delete Job",
 			"scope": "write",
 			"folder": "Career Opportunities",
 			"params": [
@@ -4038,7 +4033,7 @@
 			"method": "GET",
 			"path": "/api/v1/oppurtunity/jobs",
 			"summary": "Career Opportunities",
-			"description": "",
+			"description": "Career Opportunities",
 			"scope": "read",
 			"folder": "Career Opportunities",
 			"params": [
@@ -4091,12 +4086,11 @@
 			"body": {
 				"properties": {
 					"excludeFromCompilation": {
-						"type": "boolean",
-						"description": "Keep this item off its parent community's combined (compiled) pinned page."
+						"type": "boolean"
 					},
 					"title": {
 						"type": "string",
-						"description": "Validation: title is required and must not be blank."
+						"description": "Title is required and must not be blank."
 					},
 					"jobDescription": {
 						"type": "string"
@@ -4106,7 +4100,7 @@
 					},
 					"industry": {
 						"type": "string",
-						"description": "Validation: industry must be an industry id."
+						"description": "Industry must be an industry id."
 					},
 					"contactEmail": {
 						"type": "string"
@@ -4119,7 +4113,7 @@
 					},
 					"vacancies": {
 						"type": "number",
-						"description": "Validation: vacancies must be a number of at least 0."
+						"description": "Vacancies must be a number of at least 0."
 					},
 					"fixedSalary": {
 						"type": "integer"
@@ -4193,7 +4187,7 @@
 			"method": "PUT",
 			"path": "/api/v1/oppurtunity/jobs",
 			"summary": "Edit Job",
-			"description": "",
+			"description": "Edit Job",
 			"scope": "write",
 			"folder": "Career Opportunities",
 			"params": [
@@ -4214,7 +4208,7 @@
 					},
 					"title": {
 						"type": "string",
-						"description": "Validation: title is required and must not be blank."
+						"description": "Title is required and must not be blank."
 					},
 					"jobDescription": {
 						"type": "string"
@@ -4224,7 +4218,7 @@
 					},
 					"industry": {
 						"type": "string",
-						"description": "Validation: industry must be an industry id."
+						"description": "Industry must be an industry id."
 					},
 					"contactEmail": {
 						"type": "string"
@@ -4243,7 +4237,7 @@
 					},
 					"vacancies": {
 						"type": "number",
-						"description": "Validation: vacancies must be a number of at least 0."
+						"description": "Vacancies must be a number of at least 0."
 					},
 					"salaryTypeId": {
 						"type": "string"
@@ -4306,7 +4300,7 @@
 			"method": "DELETE",
 			"path": "/api/v1/oppurtunity/services",
 			"summary": "Delete Service",
-			"description": "",
+			"description": "Delete Service",
 			"scope": "write",
 			"folder": "Company and Services",
 			"params": [
@@ -4334,7 +4328,7 @@
 			"method": "GET",
 			"path": "/api/v1/oppurtunity/services",
 			"summary": "Company and Services List",
-			"description": "",
+			"description": "Company and Services List",
 			"scope": "read",
 			"folder": "Company and Services",
 			"params": [
@@ -4389,8 +4383,7 @@
 			"body": {
 				"properties": {
 					"excludeFromCompilation": {
-						"type": "boolean",
-						"description": "Keep this item off its parent community's combined (compiled) pinned page."
+						"type": "boolean"
 					},
 					"companyName": {
 						"type": "string"
@@ -4406,18 +4399,18 @@
 					},
 					"industry": {
 						"type": "string",
-						"description": "Validation: industry must be an industry id."
+						"description": "Industry must be an industry id."
 					},
 					"media": {
 						"type": "array",
 						"items": {
 							"type": "string"
 						},
-						"description": "Validation: media must be an array of file ids."
+						"description": "Media must be an array of file ids."
 					},
 					"location": {
 						"type": "string",
-						"description": "Validation: location must be text."
+						"description": "Location must be text."
 					},
 					"companyWebsite": {
 						"type": "string"
@@ -4433,11 +4426,11 @@
 					},
 					"email": {
 						"type": "string",
-						"description": "Validation: email must be an email address."
+						"description": "Email must be an email address."
 					},
 					"mobile": {
 						"type": "string",
-						"description": "Validation: mobile must be a phone number."
+						"description": "Mobile must be a phone number."
 					},
 					"hideFromDiscover": {
 						"type": "boolean"
@@ -4465,7 +4458,7 @@
 			"method": "PUT",
 			"path": "/api/v1/oppurtunity/services",
 			"summary": "Edit Service",
-			"description": "",
+			"description": "Edit Service",
 			"scope": "write",
 			"folder": "Company and Services",
 			"params": [
@@ -4498,18 +4491,18 @@
 					},
 					"industry": {
 						"type": "string",
-						"description": "Validation: industry must be an industry id."
+						"description": "Industry must be an industry id."
 					},
 					"media": {
 						"type": "array",
 						"items": {
 							"type": "string"
 						},
-						"description": "Validation: media must be an array of file ids."
+						"description": "Media must be an array of file ids."
 					},
 					"location": {
 						"type": "string",
-						"description": "Validation: location must be text."
+						"description": "Location must be text."
 					},
 					"companyWebsite": {
 						"type": "string"
@@ -4525,11 +4518,11 @@
 					},
 					"email": {
 						"type": "string",
-						"description": "Validation: email must be an email address."
+						"description": "Email must be an email address."
 					},
 					"mobile": {
 						"type": "string",
-						"description": "Validation: mobile must be a phone number."
+						"description": "Mobile must be a phone number."
 					},
 					"hideFromDiscover": {
 						"type": "boolean"
@@ -4584,7 +4577,7 @@
 			"method": "PUT",
 			"path": "/api/v1/polls/end",
 			"summary": "End Poll",
-			"description": "",
+			"description": "End Poll",
 			"scope": "write",
 			"folder": "Polls",
 			"params": [],
@@ -4613,7 +4606,7 @@
 					"required": false,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: start must be a number of 0 or more."
+						"description": "Start must be a number of 0 or more."
 					}
 				},
 				{
@@ -4622,7 +4615,7 @@
 					"required": false,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: count must be a number of 0 or more."
+						"description": "Count must be a number of 0 or more."
 					}
 				},
 				{
@@ -4640,7 +4633,7 @@
 			"method": "POST",
 			"path": "/api/v1/polls",
 			"summary": "Create Polls",
-			"description": "",
+			"description": "Allows a community owner or space admin to create a poll with options and a defined time window.",
 			"scope": "write",
 			"folder": "Polls",
 			"params": [
@@ -4704,7 +4697,7 @@
 			"method": "GET",
 			"path": "/api/v1/posts/comment/like",
 			"summary": "Comment Likes",
-			"description": "",
+			"description": "Comment Likes",
 			"scope": "read",
 			"folder": "Post",
 			"params": [
@@ -4722,7 +4715,7 @@
 					"required": true,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: start must be a whole number of at least 0."
+						"description": "Start must be a whole number of at least 0."
 					}
 				},
 				{
@@ -4731,7 +4724,7 @@
 					"required": true,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: count must be a number."
+						"description": "Count must be a number."
 					}
 				},
 				{
@@ -4750,7 +4743,7 @@
 			"method": "GET",
 			"path": "/api/v1/posts/comment/report",
 			"summary": "Comment Reports",
-			"description": "",
+			"description": "List who reported a comment (commentId) in the key's community and why, newest first, paged by start and count.",
 			"scope": "admin",
 			"folder": "Post",
 			"params": [
@@ -4768,7 +4761,7 @@
 					"required": true,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: start must be a whole number of at least 0."
+						"description": "Start must be a whole number of at least 0."
 					}
 				},
 				{
@@ -4777,7 +4770,7 @@
 					"required": true,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: count must be a number."
+						"description": "Count must be a number."
 					}
 				},
 				{
@@ -4796,7 +4789,7 @@
 			"method": "DELETE",
 			"path": "/api/v1/posts/comment",
 			"summary": "Delete Comment",
-			"description": "",
+			"description": "Delete Comment",
 			"scope": "write",
 			"folder": "Post",
 			"params": [
@@ -4824,7 +4817,7 @@
 			"method": "GET",
 			"path": "/api/v1/posts/comment",
 			"summary": "Get Post Comments",
-			"description": "",
+			"description": "Fetches a paginated list of comments associated with a specific post.",
 			"scope": "read",
 			"folder": "Post",
 			"params": [
@@ -4862,7 +4855,7 @@
 			"method": "POST",
 			"path": "/api/v1/posts/comment",
 			"summary": "Add Comments to Post",
-			"description": "",
+			"description": "Allows authenticated users to add a comment to a specific post within the community.",
 			"scope": "write",
 			"folder": "Post",
 			"params": [
@@ -4895,7 +4888,7 @@
 			"method": "POST",
 			"path": "/api/v1/posts/external",
 			"summary": "Post to Feed",
-			"description": "",
+			"description": "Creates a post in your community feed (or in one of its Spaces) with rich text and, optionally, one attachment (images, a video link or a file).",
 			"scope": "write",
 			"folder": "Post",
 			"params": [
@@ -4961,7 +4954,7 @@
 			"method": "DELETE",
 			"path": "/api/v1/posts/like",
 			"summary": "Unlike Post",
-			"description": "",
+			"description": "Remove the key user's like from a post (postId, a query parameter); the answer is the post's like count.",
 			"scope": "write",
 			"folder": "Post",
 			"params": [
@@ -4971,7 +4964,7 @@
 					"required": true,
 					"schema": {
 						"type": "string",
-						"description": "Validation: Invalid Post ID."
+						"description": "Invalid Post ID."
 					}
 				},
 				{
@@ -4990,7 +4983,7 @@
 			"method": "GET",
 			"path": "/api/v1/posts/like",
 			"summary": "Post Likes",
-			"description": "",
+			"description": "Post Likes",
 			"scope": "read",
 			"folder": "Post",
 			"params": [
@@ -5000,7 +4993,7 @@
 					"required": true,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: start must be a whole number of at least 0."
+						"description": "Start must be a whole number of at least 0."
 					}
 				},
 				{
@@ -5009,7 +5002,7 @@
 					"required": true,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: count must be a number."
+						"description": "Count must be a number."
 					}
 				},
 				{
@@ -5018,7 +5011,7 @@
 					"required": true,
 					"schema": {
 						"type": "string",
-						"description": "Validation: Invalid Post ID."
+						"description": "Invalid Post ID."
 					}
 				},
 				{
@@ -5037,7 +5030,7 @@
 			"method": "POST",
 			"path": "/api/v1/posts/like",
 			"summary": "Like Post",
-			"description": "",
+			"description": "Like a post (postId) as the key's user; the answer is the post's like count.",
 			"scope": "write",
 			"folder": "Post",
 			"params": [
@@ -5055,7 +5048,7 @@
 				"properties": {
 					"postId": {
 						"type": "string",
-						"description": "Validation: Invalid Post ID."
+						"description": "Invalid Post ID."
 					}
 				},
 				"required": [
@@ -5067,7 +5060,7 @@
 			"method": "GET",
 			"path": "/api/v1/posts/report",
 			"summary": "Post Reports",
-			"description": "",
+			"description": "List who reported a post (postId) in the key's community and why, newest first, paged by start and count.",
 			"scope": "admin",
 			"folder": "Post",
 			"params": [
@@ -5085,7 +5078,7 @@
 					"required": true,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: start must be a whole number of at least 0."
+						"description": "Start must be a whole number of at least 0."
 					}
 				},
 				{
@@ -5094,7 +5087,7 @@
 					"required": true,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: count must be a number."
+						"description": "Count must be a number."
 					}
 				},
 				{
@@ -5113,7 +5106,7 @@
 			"method": "POST",
 			"path": "/api/v1/posts/share",
 			"summary": "Share Post",
-			"description": "",
+			"description": "Share a post (named by postId) to one or more communities or spaces (communityIds, at least one) as a new post of the acting member, with an optional title as its text.",
 			"scope": "write",
 			"folder": "Post",
 			"params": [
@@ -5131,11 +5124,11 @@
 				"properties": {
 					"postId": {
 						"type": "string",
-						"description": "Validation: Invalid Post ID."
+						"description": "Invalid Post ID."
 					},
 					"title": {
 						"type": "string",
-						"description": "Validation: title must not be empty."
+						"description": "Title must not be empty."
 					},
 					"communityIds": {
 						"type": "array",
@@ -5157,7 +5150,7 @@
 			"method": "POST",
 			"path": "/api/v1/posts/upload/media",
 			"summary": "Upload Media",
-			"description": "Upload one file (multipart form field file) for use in a post; the answer is the file's address, { url }, and nothing else (no upload id).",
+			"description": "Uploads one file (image, video, PDF …) and answers with its hosted url and its fileId.",
 			"scope": "write",
 			"folder": "Feed",
 			"params": [
@@ -5186,7 +5179,7 @@
 			"method": "DELETE",
 			"path": "/api/v1/posts",
 			"summary": "Delete Post",
-			"description": "",
+			"description": "Delete Post",
 			"scope": "write",
 			"folder": "Post",
 			"params": [
@@ -5196,7 +5189,7 @@
 					"required": true,
 					"schema": {
 						"type": "string",
-						"description": "Validation: Invalid Post ID."
+						"description": "Invalid Post ID."
 					}
 				},
 				{
@@ -5215,7 +5208,7 @@
 			"method": "GET",
 			"path": "/api/v1/posts",
 			"summary": "Feed Post List",
-			"description": "List the posts of the community feed, newest first (pinned posts first on the first page), paged by start and count.",
+			"description": "This API fetches a list of poll-type posts for the authenticated user in a specific community.",
 			"scope": "read",
 			"folder": "Post",
 			"params": [
@@ -5269,38 +5262,37 @@
 						"type": "array",
 						"items": {
 							"type": "string"
-						},
-						"description": "Ids of communities whose combined (compiled) pinned page must not gather this item."
+						}
 					},
 					"postId": {
 						"type": "string",
-						"description": "Validation: Invalid Post ID."
+						"description": "Invalid Post ID."
 					},
 					"text": {
 						"type": "string",
-						"description": "Validation: text must not be empty."
+						"description": "Text must not be empty."
 					},
 					"richText": {
 						"type": "string"
 					},
 					"url": {
 						"type": "string",
-						"description": "Validation: url must not be empty."
+						"description": "Url must not be empty."
 					},
 					"location": {
 						"type": "string",
-						"description": "Validation: location must not be empty."
+						"description": "Location must not be empty."
 					},
 					"images": {
 						"type": "array",
 						"items": {
 							"type": "string"
 						},
-						"description": "Validation: images must be an array of file ids."
+						"description": "Images must be an array of file ids."
 					},
 					"file": {
 						"type": "string",
-						"description": "Validation: file must be a file id."
+						"description": "File must be a file id."
 					},
 					"fileDescription": {
 						"type": "string"
@@ -5313,14 +5305,14 @@
 						"items": {
 							"type": "string"
 						},
-						"description": "Validation: communities must name at least one community or space id."
+						"description": "Communities must name at least one community or space id."
 					},
 					"timeStamp": {
 						"type": "number"
 					},
 					"pin": {
 						"type": "boolean",
-						"description": "Validation: pin must be true or false."
+						"description": "Pin must be true or false."
 					},
 					"hideFromDiscover": {
 						"type": "boolean"
@@ -5336,7 +5328,7 @@
 			"method": "GET",
 			"path": "/api/v1/profile/view",
 			"summary": "User Profile",
-			"description": "",
+			"description": "Fetches a detailed view of a user’s profile including basic information, community role , and metadata.",
 			"scope": "read",
 			"folder": "User Profile",
 			"params": [
@@ -5356,7 +5348,7 @@
 			"method": "GET",
 			"path": "/api/v1/profile/visits",
 			"summary": "Profile Visits",
-			"description": "",
+			"description": "Fetches a list of users who have visited your profile, along with timestamps and user details.",
 			"scope": "read",
 			"folder": "User Profile",
 			"params": [
@@ -5385,7 +5377,7 @@
 			"method": "GET",
 			"path": "/api/v1/profile",
 			"summary": "My Profile",
-			"description": "",
+			"description": "My Profile",
 			"scope": "read",
 			"folder": "User Profile",
 			"params": [],
@@ -5427,7 +5419,7 @@
 			"method": "PUT",
 			"path": "/api/v1/surveys/end",
 			"summary": "End Survey",
-			"description": "",
+			"description": "End Survey",
 			"scope": "write",
 			"folder": "Surveys",
 			"params": [],
@@ -5456,7 +5448,7 @@
 					"required": false,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: start must be a number of 0 or more."
+						"description": "Start must be a number of 0 or more."
 					}
 				},
 				{
@@ -5465,7 +5457,7 @@
 					"required": false,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: count must be a number of 0 or more."
+						"description": "Count must be a number of 0 or more."
 					}
 				},
 				{
@@ -5483,7 +5475,7 @@
 			"method": "POST",
 			"path": "/api/v1/surveys",
 			"summary": "Create Surveys",
-			"description": "",
+			"description": "Enables community owners to publish a multi-question survey with optional scheduling and discoverability control.",
 			"scope": "write",
 			"folder": "Surveys",
 			"params": [
@@ -5543,7 +5535,7 @@
 			"method": "GET",
 			"path": "/events/analytics",
 			"summary": "Event Analytics",
-			"description": "",
+			"description": "Counts for one event (eventId): registered members and guests, who joined the Live or Huddle call (members, guests, anonymous), the registration source breakdown, a registration timeline, the average lead time in days and the answer distribution of each choice question of the registration form.",
 			"scope": "read",
 			"folder": "Events",
 			"params": [
@@ -5571,7 +5563,7 @@
 			"method": "POST",
 			"path": "/events/publish",
 			"summary": "Publish Event",
-			"description": "",
+			"description": "Publish Event",
 			"scope": "write",
 			"folder": "Events",
 			"params": [
@@ -5609,7 +5601,7 @@
 			"method": "POST",
 			"path": "/events/register",
 			"summary": "Register for Event",
-			"description": "",
+			"description": "Respond to an event as the key's user: eventId and type (0 going, 1 interested) in the body.",
 			"scope": "write",
 			"folder": "Events",
 			"params": [
@@ -5634,7 +5626,7 @@
 							0,
 							1
 						],
-						"description": "Validation: type is required and must be 0 (going) or 1 (interested)."
+						"description": "Type is required and must be 0 (going) or 1 (interested)."
 					},
 					"answers": {
 						"type": "array",
@@ -5653,7 +5645,7 @@
 			"method": "GET",
 			"path": "/events/users/export",
 			"summary": "Export Attendees",
-			"description": "",
+			"description": "Export Attendees",
 			"scope": "admin",
 			"folder": "Events",
 			"params": [
@@ -5671,7 +5663,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "Validation: keyword must be text."
+						"description": "Keyword must be text."
 					}
 				},
 				{
@@ -5724,7 +5716,7 @@
 			"method": "GET",
 			"path": "/events/users",
 			"summary": "Event Attendees",
-			"description": "",
+			"description": "Event Attendees",
 			"scope": "read",
 			"folder": "Events",
 			"params": [
@@ -5734,7 +5726,7 @@
 					"required": true,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: start is required and must be a whole number of at least 0."
+						"description": "Start is required and must be a whole number of at least 0."
 					}
 				},
 				{
@@ -5743,7 +5735,7 @@
 					"required": true,
 					"schema": {
 						"type": "integer",
-						"description": "Validation: count is required and must be a number of 0 or more."
+						"description": "Count is required and must be a number of 0 or more."
 					}
 				},
 				{
@@ -5760,7 +5752,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "Validation: keyword must be text of at most 20 characters."
+						"description": "Keyword must be text of at most 20 characters."
 					}
 				},
 				{
@@ -5830,7 +5822,7 @@
 			"method": "DELETE",
 			"path": "/events",
 			"summary": "Delete Event",
-			"description": "",
+			"description": "Permanently removes an event from your community.",
 			"scope": "write",
 			"folder": "Events",
 			"params": [
@@ -5857,7 +5849,7 @@
 			"method": "GET",
 			"path": "/events",
 			"summary": "Event List",
-			"description": "",
+			"description": "Event List",
 			"scope": "read",
 			"folder": "Events",
 			"params": [
@@ -5911,7 +5903,7 @@
 			"method": "POST",
 			"path": "/events",
 			"summary": "Event Post",
-			"description": "Create an event, and its feed post, in the key's community (or in the spaces named by community, which must belong to it).",
+			"description": "Creates an event in your community feed (and optional Spaces).",
 			"scope": "write",
 			"folder": "Events",
 			"params": [
@@ -6017,7 +6009,7 @@
 			"method": "PUT",
 			"path": "/events",
 			"summary": "Edit Events",
-			"description": "",
+			"description": "Updates an existing event by eventId.",
 			"scope": "write",
 			"folder": "Events",
 			"params": [],
@@ -6113,7 +6105,7 @@
 			"method": "POST",
 			"path": "/mcenter/v1/folder",
 			"summary": "Create Folder",
-			"description": "",
+			"description": "Create a folder (folderName, optional description) in the community collection (isCommunityCollection true) or the admin collection, optionally inside parentFolderId of the same collection.",
 			"scope": "write",
 			"folder": "Media Center",
 			"params": [
@@ -6149,7 +6141,7 @@
 					},
 					"description": {
 						"type": "string",
-						"description": "Validation: description must be text."
+						"description": "Description must be text."
 					}
 				},
 				"required": [
@@ -6162,7 +6154,7 @@
 			"method": "POST",
 			"path": "/mcenter/v1/general/link",
 			"summary": "Add Web Link",
-			"description": "",
+			"description": "Add a web link (name is its title, url an http, https or ftp address) to the library, optionally inside parentFolder.",
 			"scope": "write",
 			"folder": "Media Center",
 			"params": [
@@ -6189,18 +6181,18 @@
 				"properties": {
 					"name": {
 						"type": "string",
-						"description": "Validation: name is required: the title of the link."
+						"description": "Name is required: the title of the link."
 					},
 					"url": {
 						"type": "string",
-						"description": "Validation: url is required: the web link."
+						"description": "Url is required: the web link."
 					},
 					"parentFolder": {
 						"type": "string"
 					},
 					"description": {
 						"type": "string",
-						"description": "Validation: description must be text."
+						"description": "Description must be text."
 					}
 				},
 				"required": [
@@ -6213,7 +6205,7 @@
 			"method": "GET",
 			"path": "/mcenter/v1/get",
 			"summary": "Get Resources",
-			"description": "Paging: start (0 or more) and count (a key's is clamped to 1 to 100).",
+			"description": "This API retrieves media center content based on specified filters such as type, tags, sorting, and custom lists.",
 			"scope": "read",
 			"folder": "Media Center",
 			"params": [
@@ -6364,7 +6356,7 @@
 			"method": "POST",
 			"path": "/mcenter/v1/link",
 			"summary": "Add Video Link",
-			"description": "",
+			"description": "Add Video Link",
 			"scope": "write",
 			"folder": "Media Center",
 			"params": [
@@ -6390,23 +6382,22 @@
 			"body": {
 				"properties": {
 					"excludeFromCompilation": {
-						"type": "boolean",
-						"description": "Keep this item off its parent community's combined (compiled) pinned page."
+						"type": "boolean"
 					},
 					"name": {
 						"type": "string",
-						"description": "Validation: name must be text."
+						"description": "Name must be text."
 					},
 					"url": {
 						"type": "string",
-						"description": "Validation: url is required: the link of the video."
+						"description": "Url is required: the link of the video."
 					},
 					"parentFolder": {
 						"type": "string"
 					},
 					"description": {
 						"type": "string",
-						"description": "Validation: description must be text."
+						"description": "Description must be text."
 					}
 				},
 				"required": [
@@ -6418,7 +6409,7 @@
 			"method": "GET",
 			"path": "/mcenter/v1/media/downloads",
 			"summary": "Media Downloads",
-			"description": "",
+			"description": "Media Downloads",
 			"scope": "read",
 			"folder": "Media Center",
 			"params": [
@@ -6480,7 +6471,7 @@
 			"method": "POST",
 			"path": "/mcenter/v1/mediaTags",
 			"summary": "Set Media Tags",
-			"description": "",
+			"description": "Set the tags of items: each item in mediaCenterId gets exactly the tags in tags (existing tag ids of the community; they replace the item's earlier tags).",
 			"scope": "write",
 			"folder": "Media Center",
 			"params": [
@@ -6501,7 +6492,7 @@
 						"items": {
 							"type": "string"
 						},
-						"description": "Validation: tags is required: a list of tag ids."
+						"description": "Tags is required: a list of tag ids."
 					},
 					"mediaCenterId": {
 						"type": "array",
@@ -6520,7 +6511,7 @@
 			"method": "PUT",
 			"path": "/mcenter/v1/move",
 			"summary": "Move Media",
-			"description": "",
+			"description": "Move items (mediaCenterIds) into a folder (parentFolderId, none for the top level), in the same collection and never into themselves or below themselves.",
 			"scope": "admin",
 			"folder": "Media Center",
 			"params": [
@@ -6555,7 +6546,7 @@
 			"method": "PUT",
 			"path": "/mcenter/v1/pintotop",
 			"summary": "Pin Media",
-			"description": "",
+			"description": "Pin Media",
 			"scope": "write",
 			"folder": "Media Center",
 			"params": [
@@ -6612,7 +6603,7 @@
 			"method": "PUT",
 			"path": "/mcenter/v1/rename",
 			"summary": "Rename Media",
-			"description": "",
+			"description": "Rename Media",
 			"scope": "write",
 			"folder": "Media Center",
 			"params": [
@@ -6633,11 +6624,11 @@
 					},
 					"name": {
 						"type": "string",
-						"description": "Validation: Please Provide Valid Media Title."
+						"description": "Please Provide Valid Media Title."
 					},
 					"description": {
 						"type": "string",
-						"description": "Validation: description must be text."
+						"description": "Description must be text."
 					}
 				},
 				"required": [
@@ -6650,7 +6641,7 @@
 			"method": "POST",
 			"path": "/mcenter/v1/share",
 			"summary": "Share Media",
-			"description": "",
+			"description": "Share an image, a video or a file of the library as a new feed post of the acting user in the given communities or spaces (communityIds).",
 			"scope": "write",
 			"folder": "Media Center",
 			"params": [
@@ -6671,11 +6662,11 @@
 					},
 					"caption": {
 						"type": "string",
-						"description": "Validation: caption must be text."
+						"description": "Caption must be text."
 					},
 					"description": {
 						"type": "string",
-						"description": "Validation: description must be text."
+						"description": "Description must be text."
 					},
 					"communityIds": {
 						"type": "array",
@@ -6685,7 +6676,7 @@
 					},
 					"text": {
 						"type": "string",
-						"description": "Validation: text must be text."
+						"description": "Text must be text."
 					},
 					"richText": {
 						"type": "string"
@@ -6711,7 +6702,7 @@
 					"required": false,
 					"schema": {
 						"type": "string",
-						"description": "Validation: search must be text."
+						"description": "Search must be text."
 					}
 				},
 				{
@@ -6730,7 +6721,7 @@
 			"method": "POST",
 			"path": "/mcenter/v1/thumbnail",
 			"summary": "Set Thumbnail",
-			"description": "",
+			"description": "Set Thumbnail",
 			"scope": "write",
 			"folder": "Media Center",
 			"params": [
@@ -6763,7 +6754,7 @@
 			"method": "POST",
 			"path": "/mcenter/v1/upload",
 			"summary": "Upload File",
-			"description": "",
+			"description": "Upload one image or document (multipart, part file, at most 20 MB; optional text fields parentFolder and description) into the library.",
 			"scope": "write",
 			"folder": "Media Center",
 			"params": [
@@ -6810,7 +6801,7 @@
 			"method": "GET",
 			"path": "/stripe/monetization/accounts",
 			"summary": "Stripe Account",
-			"description": "",
+			"description": "Stripe Account",
 			"scope": "read",
 			"folder": "Monetization",
 			"params": [],
@@ -6820,7 +6811,7 @@
 			"method": "GET",
 			"path": "/stripe/monetization/plans",
 			"summary": "Plans List",
-			"description": "The community's membership plans with their prices (amounts in major units, lowercase currency).",
+			"description": "Fetches all available monetization plans with pricing, benefits, space associations, and onboarding configurations.",
 			"scope": "read",
 			"folder": "Plans",
 			"params": [
@@ -6840,7 +6831,7 @@
 			"method": "GET",
 			"path": "/stripe/monetization/purchases/invoice",
 			"summary": "Sale Invoice",
-			"description": "",
+			"description": "Sale Invoice",
 			"scope": "read",
 			"folder": "Monetization",
 			"params": [
@@ -6862,7 +6853,7 @@
 							"membership",
 							"offer"
 						],
-						"description": "Validation: kind must be membership or offer."
+						"description": "Kind must be membership or offer."
 					}
 				}
 			],
@@ -6872,7 +6863,7 @@
 			"method": "GET",
 			"path": "/stripe/monetization/purchases",
 			"summary": "Sales List",
-			"description": "",
+			"description": "Sales List",
 			"scope": "read",
 			"folder": "Monetization",
 			"params": [
@@ -6898,7 +6889,7 @@
 							3,
 							4
 						],
-						"description": "Validation: status must be 0 (all), 1 (active), 2 (cancelled), 3 (refunded) or 4 (superseded)."
+						"description": "Status must be 0 (all), 1 (active), 2 (cancelled), 3 (refunded) or 4 (superseded)."
 					}
 				},
 				{
@@ -6911,7 +6902,7 @@
 							"membership",
 							"offer"
 						],
-						"description": "Validation: kind must be membership or offer."
+						"description": "Kind must be membership or offer."
 					}
 				},
 				{
@@ -6938,7 +6929,7 @@
 			"method": "POST",
 			"path": "/stripe/monetization/refund-requests/decide",
 			"summary": "Decide Refund",
-			"description": "",
+			"description": "Approves or declines a member's refund request.",
 			"scope": "paymentsWrite",
 			"folder": "Refund Requests",
 			"params": [],
@@ -6953,7 +6944,7 @@
 							"approve",
 							"decline"
 						],
-						"description": "Validation: decision must be approve or decline."
+						"description": "Decision must be approve or decline."
 					},
 					"note": {
 						"type": "string",
@@ -6970,7 +6961,7 @@
 			"method": "GET",
 			"path": "/stripe/monetization/refund-requests",
 			"summary": "Refund Requests List",
-			"description": "The community's refund requests across the community and its spaces, newest first.",
+			"description": "Lists the refund requests of the community and its spaces, newest first.",
 			"scope": "read",
 			"folder": "Refund Requests",
 			"params": [
@@ -6985,7 +6976,7 @@
 							"approved",
 							"declined"
 						],
-						"description": "Validation: status must be pending, approved or declined."
+						"description": "Status must be pending, approved or declined."
 					}
 				},
 				{
@@ -6998,7 +6989,7 @@
 							"offer",
 							"plan"
 						],
-						"description": "Validation: kind must be plan or offer."
+						"description": "Kind must be plan or offer."
 					}
 				},
 				{
